@@ -168,12 +168,22 @@ def path(a, b):
 for a, b in [("Ada Lovelace", "Alan Turing"), ("Ada Lovelace", "England")]:
     print(f"{a} -> {b}:"); [print("   ", hop) for hop in path(a, b)]` },
 
-'27': { title: 'A ReAct loop in 30 lines', note: 'A scripted policy stands in for the model; the loop, tool dispatch and stop condition are real.', code:
-`import json
+'27': { title: 'A small ReAct loop', note: 'A scripted policy stands in for the model; the loop, tool dispatch and stop condition are real.', code:
+`import ast, json, operator
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+def calc(expr):
+    """Arithmetic only. Walks the parsed expression instead of calling eval(), which is not a sandbox."""
+    def ev(n):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)): return n.value
+        if isinstance(n, ast.BinOp) and type(n.op) in OPS: return OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return -ev(n.operand)
+        raise ValueError("only numbers and + - * / are allowed")
+    return ev(ast.parse(expr, mode="eval").body)
 
 TOOLS = {
     "get_weather": lambda city: {"Lisbon": 19, "Oslo": 4}.get(city),
-    "calculator": lambda expr: eval(expr, {"__builtins__": {}}),
+    "calculator": calc,
 }
 
 def policy(context):
@@ -225,10 +235,10 @@ for turn, slot, text in [(3, "allergy", "daughter allergic to peanuts"), (8, "ci
     write(turn, slot, text)
 
 def score(m, query, now=50, decay=0.98):
-    relevance = len(set(query.split()) & set(m[2].split())) / 3
+    relevance = len(set(query.split()) & set((m[1] + " " + m[2]).split())) / 3      # slot name + text
     return 0.7 * relevance + 0.3 * decay ** (now - m[0])
 
-for q in ["where does the family live city", "food allergic peanuts", "trip budget"]:
+for q in ["which city does the family live in", "food allergic peanuts", "trip budget"]:
     best = max(memories, key=lambda m: score(m, q))
     print(f"{q!r:36s} -> {best[2]} (turn {best[0]})")
 print("store:", [m[2] for m in memories])` },

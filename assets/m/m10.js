@@ -61,7 +61,7 @@
       clear(out).appendChild(barRows(560, Object.keys(per).map((k) => ({ label: k, v: tot(k), text: bytes(tot(k)), color: tot(k) > 80 * 2 ** 30 ? 'var(--fail)' : 'var(--kv)' })), { max, labelW: 60 }));
       ro.set([['MHA per token', bytes(per.MHA * st.L * st.bp)], ['MLA per token', bytes(per.MLA * st.L * st.bp)], ['MLA vs MHA', (per.MHA / per.MLA).toFixed(1) + '× smaller']]);
     }
-    w.body.append(h('div', { class: 'ctl-row' }, Object.values(sl).map((x) => x.el)), out, ro.el, h('p', { class: 'note-sim' }, 'Defaults are DeepSeek-V2-like (60 layers, 128 heads, latent 512, RoPE key 64). Red bars exceed one 80 GB GPU. LRKV figures follow the per-token formula in the build plan; check the paper for exact layouts.'));
+    w.body.append(h('div', { class: 'ctl-row' }, Object.values(sl).map((x) => x.el)), out, ro.el, h('p', { class: 'note-sim' }, 'Defaults are DeepSeek-V2-like (60 layers, 128 heads, latent 512, RoPE key 64). Red bars exceed one 80 GB GPU. LRKV figures use the paper’s per-token cache cost, 2 × (d_head + heads × rank); check the paper for exact layouts.'));
     draw();
     return w.el;
   }

@@ -145,7 +145,7 @@
           ['Multimodal', 'Text and images in one shared space', 'CLIP'],
         ].map((r) => h('tr', null, r.map((c) => h('td', null, c))))))),
       ] },
-      { title: 'Adding position: RoPE', depth: 'mechanics', body: ['Attention by itself is blind to order: shuffle the tokens and every score is the same. Rotary position embedding (RoPE) fixes this by rotating each query and key by an angle proportional to its position. Because both rotate, their dot product depends only on how far apart they are.'], widget: ropeDial },
+      { title: 'Adding position: RoPE', depth: 'mechanics', body: ['Attention by itself is blind to order: shuffle the tokens and each pair still gets the same score. (A causal mask leaks a faint hint of order, but not enough to rely on.) Rotary position embedding (RoPE) fixes this by rotating each query and key by an angle proportional to its position. Because both rotate, their dot product depends only on how far apart they are.'], widget: ropeDial },
     ],
     maths: [
       { note: '<b>RoPE</b> rotates each pair of dimensions (2i, 2i+1) of a vector at position m:', tex: '\\begin{pmatrix}x\'_{2i}\\\\x\'_{2i+1}\\end{pmatrix}=\\begin{pmatrix}\\cos m\\theta_i&-\\sin m\\theta_i\\\\\\sin m\\theta_i&\\cos m\\theta_i\\end{pmatrix}\\begin{pmatrix}x_{2i}\\\\x_{2i+1}\\end{pmatrix},\\quad \\theta_i=10000^{-2i/d}' },

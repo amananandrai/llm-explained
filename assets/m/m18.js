@@ -80,7 +80,7 @@
       { note: '<b>Concept model</b>: autoregression over sentence embeddings cₜ instead of tokens:', tex: 'P(c_{1:T})=\\prod_t P(c_t\\mid c_{<t}),\\qquad c_t=\\mathrm{Enc}(\\text{sentence}_t)' },
       { note: '<b>Decision model</b>: a single distribution over a fixed set of typed outcomes:', tex: 'P(y\\mid x),\\quad y\\in\\{\\text{billing},\\ \\text{tech},\\ \\text{sales}\\}' },
     ],
-    leaves: ['These families overlap: LLMs can classify, and classifiers can be built from LLMs.', 'No latency or cost comparison is shown here; the build plan asks for published, dated figures, which should be added per system.', 'The plan’s “context language model” is read as Large Concept Models; confirm the intended topic.'],
+    leaves: ['These families overlap: LLMs can classify, and classifiers can be built from LLMs.', 'No latency or cost comparison is shown here; check each system’s own published, dated figures.'],
     quiz: [
       { q: 'What does a JEPA predict?', opts: ['The next token', 'Raw pixels of masked patches', 'The representation of hidden parts of the input', 'A typed label'], a: 2, why: 'Predicting in representation space lets the model ignore unpredictable detail.' },
       { q: 'Which task suits a decision model best?', opts: ['Writing a novel', 'Routing requests to one of four queues at high volume', 'Explaining a proof', 'Translating a book'], a: 1, why: 'A bounded, typed choice where speed and calibration matter.' },

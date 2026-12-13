@@ -39,12 +39,13 @@
   }
 
   function lifecycle() {
-    const w = widget('Task lifecycle replay', 'Try it', 'A written example of three tasks moving through A2A task states.');
-    const lanes = [['flights', [['submitted', 0], ['working', 1], ['completed', 4]]], ['hotels', [['submitted', 0], ['working', 1], ['input-required', 2], ['working', 3], ['completed', 5]]], ['visa', [['submitted', 0], ['working', 1], ['failed', 2], ['submitted', 3], ['working', 3.5], ['completed', 4.5]]]];
+    const w = widget('Task lifecycle replay', 'Try it', 'A written example of tasks moving through A2A task states.');
+    const lanes = [['flights', [['submitted', 0], ['working', 1], ['completed', 4]]], ['hotels', [['submitted', 0], ['working', 1], ['input-required', 2], ['working', 3], ['completed', 5]]], ['visa', [['submitted', 0], ['working', 1], ['failed', 2, 3]]], ['visa (new task)', [['submitted', 3], ['working', 4], ['completed', 5]]]];
     const COL = { submitted: 'var(--res)', working: 'var(--q)', 'input-required': 'var(--warn)', completed: 'var(--pass)', failed: 'var(--fail)' };
-    const g = svg(560, 170);
-    lanes.forEach(([n, ev], i) => { const y = 20 + i * 44; g.appendChild(s('text', { x: 10, y: y + 18, 'font-size': 11.5, text: n })); ev.forEach(([st, t], k) => { const t2 = k < ev.length - 1 ? ev[k + 1][1] : 6; g.appendChild(s('rect', { x: 70 + t * 80, y, width: Math.max(4, (t2 - t) * 80 - 2), height: 26, rx: 4, fill: mix(COL[st], 40), stroke: COL[st] })); g.appendChild(s('text', { x: 74 + t * 80, y: y + 17, 'font-size': 9.5, text: st })); }); });
-    g.appendChild(s('text', { x: 70, y: 160, class: 'lbl', text: 'time → · hotels asked the user a question (input-required); visa failed once and was retried' }));
+    const g = svg(560, 222);
+    lanes.forEach(([n, ev], i) => { const y = 20 + i * 44; g.appendChild(s('text', { x: 10, y: y + (n.includes('(') ? 12 : 18), 'font-size': 11.5, text: n.split(' (')[0] })); if (n.includes('(')) g.appendChild(s('text', { x: 10, y: y + 24, class: 'lbl', text: '(' + n.split(' (')[1] })); ev.forEach(([st, t, end], k) => { const t2 = k < ev.length - 1 ? ev[k + 1][1] : end || 6; g.appendChild(s('rect', { x: 70 + t * 80, y, width: Math.max(4, (t2 - t) * 80 - 2), height: 26, rx: 4, fill: mix(COL[st], 40), stroke: COL[st] })); g.appendChild(s('text', { x: 74 + t * 80, y: y + 17, 'font-size': 9.5, text: st })); }); });
+    g.appendChild(s('text', { x: 70, y: 198, class: 'lbl', text: 'time → · hotels paused to ask the user a question (input-required)' }));
+    g.appendChild(s('text', { x: 70, y: 214, class: 'lbl', text: 'a failed task is final, so the visa retry is a new task' }));
     w.body.append(g);
     return w.el;
   }

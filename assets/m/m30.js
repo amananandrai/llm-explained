@@ -74,13 +74,13 @@
       { title: 'The ten building blocks', body: [table(['#', 'Block', 'What it covers'], window.PLAN.modules['30'].fields[0].sub.map((t, i) => [i + 1, t.split(':')[0], t.split(':').slice(1).join(':').trim()]))] },
       { title: 'Switch blocks off', widget: builder },
       { title: 'Permissions', widget: policy },
-      { title: 'The ETCSLV framework', depth: 'mechanics', body: ['A compact way to describe any harness, used for example by the open-source NanoHarness project. The letter names follow that project; confirm the canonical wording there.', table(window.PLAN.modules['30'].tables[0].head, window.PLAN.modules['30'].tables[0].rows)] },
+      { title: 'The ETCSLV framework', depth: 'mechanics', body: ['A compact way to describe any harness, used for example by the open-source NanoHarness project. Sources word the six names slightly differently (V appears as both “verification” and “evaluation interface”); the roles are the same.', table(window.PLAN.modules['30'].tables[0].head, window.PLAN.modules['30'].tables[0].rows)] },
     ],
     maths: [{ note: 'A harness as a tuple, and the loop it runs:', tex: 'H=(E,T,C,S,L,V),\\qquad c_{t+1}=C\\big(c_t\\oplus a_t\\oplus T(a_t)\\big)\\ \\text{if}\\ L(a_t)=\\text{allow},\\quad \\text{stop when } V(c_t)=\\text{done}' }],
     leaves: ['The replayed task is scripted; real failures are messier and often combine several missing blocks.', 'Policy matching here is a simple glob; production permission systems also check arguments, paths and context.', 'A strong harness does not make an agent trustworthy on its own; evals and review still matter (Modules 36–37).'],
     quiz: [
       { q: 'Which block keeps a 4,800-line log from flooding the window?', opts: ['Permissions', 'Context management', 'Sandboxing', 'State'], a: 1, why: 'Trimming and summarising tool output is context management.' },
-      { q: 'A policy has “allow read(*)” above “deny read(*.env)”. What happens to read(.env)?', opts: ['Denied', 'Allowed: the first matching rule wins', 'Ask', 'Error'], a: 1, why: 'Order matters: put specific denies above broad allows.' },
+      { q: 'A policy has “allow read(*)” above “deny read(*.env)”. What happens to read(.env)?', opts: ['Denied', 'Allowed: the first matching rule wins', 'Ask', 'Error'], a: 1, why: 'In this page’s policy, order matters: put specific denies above broad allows. Some real tools check deny rules first whatever the order, so read your tool’s docs.' },
       { q: 'What does the S in ETCSLV cover?', opts: ['Sandboxing', 'State: checkpoints, sessions, recovery', 'Skills', 'Search'], a: 1, why: 'Sandboxing falls under L (lifecycle hooks) in that mapping.' },
     ],
   });

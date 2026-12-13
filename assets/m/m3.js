@@ -150,7 +150,7 @@
         { title: 'Count again, merge again', text: 'The counts change after every merge, so recount and repeat.' },
         { title: 'Common words become one token', text: 'Frequent strings collapse into single tokens; rare words stay in pieces. The list of merges, in order, is the tokenizer.', mech: 'To tokenise new text, apply the merges in the order they were learned.' },
         { title: 'Suffixes emerge', text: '“est_” is shared by “newest” and “widest”, so it becomes a reusable piece. An unseen word like “lowest” would still tokenise as “low” + “est_”.' },
-        { title: 'Stop at a vocabulary size', text: 'Real tokenizers stop at 32k to 200k tokens. Byte-level BPE starts from the 256 possible bytes instead of characters, so it can encode any text, even emoji, without an “unknown” token.' },
+        { title: 'Stop at a vocabulary size', text: 'Real tokenizers stop at roughly 32k to 260k tokens. Byte-level BPE starts from the 256 possible bytes instead of characters, so it can encode any text, even emoji, without an “unknown” token.' },
       ],
       init: heroInit,
     },
@@ -168,7 +168,7 @@
       { note: '<b>Unigram</b> picks the segmentation x of a string that maximises total log probability, found with the Viterbi algorithm:', tex: 'x^*=\\arg\\max_{x\\in S(\\text{text})}\\sum_{i}\\log p(x_i)' },
     ],
     tryit: [playground, languages],
-    leaves: ['The toy BPE has a tiny vocabulary and narrow training text, so it fragments more than GPT-style tokenizers.', 'Real tokenizers add rules for digits, whitespace runs and special tokens that this page skips.', 'Comparing with real GPT or Llama tokenizers needs their vocab files; the build plan loads them with transformers.js in a later phase.'],
+    leaves: ['The toy BPE has a tiny vocabulary and narrow training text, so it fragments more than GPT-style tokenizers.', 'Real tokenizers add rules for digits, whitespace runs and special tokens that this page skips.', 'Real GPT and Llama tokenizers are not loaded here, so token counts on this page differ from theirs.'],
     quiz: [
       { q: 'Why does byte-level BPE never need an “unknown” token?', opts: ['Its vocabulary includes every word', 'Any text is a sequence of the 256 possible bytes, which are all in the base vocabulary', 'It deletes characters it does not know', 'It uses a larger embedding'], a: 1, why: 'The base vocabulary covers every byte value, so anything can fall back to bytes.' },
       { q: 'Doubling vocabulary size from 50k to 100k with d_model = 4096 adds how many embedding parameters?', opts: ['≈ 4M', '≈ 205M', '≈ 50k', '≈ 2B'], a: 1, why: '50,000 extra rows × 4,096 = 204.8M (and as many again if the output layer is not tied).' },

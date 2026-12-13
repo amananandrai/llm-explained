@@ -124,7 +124,7 @@
     hero: {
       steps: [
         { title: 'Prefill the prompt', text: 'The prompt runs through the model in one parallel pass. Each layer stores every token’s keys and values in the KV cache.' },
-        { title: 'Logits become probabilities', text: 'The last position’s output vector is multiplied by the embedding matrix to give one score (logit) per vocabulary token. Softmax turns them into probabilities.', mech: 'h_last [d_model] × Eᵀ [d_model, vocab] → logits [vocab].' },
+        { title: 'Logits become probabilities', text: 'The last position’s output vector is multiplied by the output (unembedding) matrix to give one score (logit) per vocabulary token. Some models reuse the embedding matrix for this (tied weights); others, such as Llama, learn a separate one. Softmax turns them into probabilities.', mech: 'h_last [d_model] × W_U [d_model, vocab] → logits [vocab]. With tied weights W_U = Eᵀ.' },
         { title: 'Pick, append, repeat', text: 'Greedy decoding takes the top token, “mat”, appends it, and runs again. Only the new token goes through the model; its K and V are added to the cache.' },
         { title: 'The loop continues', text: 'Each step costs one token’s worth of compute plus attention over the cache. The distribution changes with context: after “mat”, punctuation is likely.' },
         { title: 'One token at a time', text: 'Generation is sequential, the one place transformers are still like RNNs. That is why output tokens cost more time than input tokens.' },

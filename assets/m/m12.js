@@ -58,7 +58,7 @@
   }
 
   function activeCalc() {
-    const w = widget('Total vs active parameters', 'Mechanics', 'Published headline figures; the build plan’s Module 16 script will regenerate these from each model’s config.json.');
+    const w = widget('Total vs active parameters', 'Mechanics', 'Published headline figures.');
     const models = [['Mixtral 8x7B', 46.7, 12.9, '8 experts, top-2'], ['DeepSeek-V3', 671, 37, '256 routed + 1 shared, top-8'], ['Qwen3-235B-A22B', 235, 22, '128 experts, top-8'], ['Kimi Linear (48B-A3B)', 48, 3, 'MoE, from the AttnRes report']];
     const ro = readout();
     const sel = seg(models.map((m, i) => [i, m[0]]), 0, (i) => draw(i), 'Model');
@@ -74,7 +74,7 @@
   }
 
   LLM.mod('12', {
-    hook: 'How can a model have 600 billion parameters but only use 37 billion per word?',
+    hook: 'How can a model have 671 billion parameters but only use 37 billion per word?',
     intro: ['A mixture-of-experts layer replaces one big feed-forward network with many smaller ones, the experts, and a router that sends each token to a few of them. Total parameters grow, but the compute per token only grows with the experts actually used.'],
     hero: {
       steps: [

@@ -118,7 +118,7 @@
   }
 
   LLM.mod('15', {
-    hook: 'A 70B model needs 140 GB in 16-bit. How does it run on one gaming GPU?',
+    hook: 'A 70B model needs 140 GB in 16-bit. How does it run in a quarter of that?',
     intro: ['Quantisation stores numbers in fewer bits: each weight snaps to the nearest of a small set of levels, with a scale (and sometimes a zero-point) to map back. Memory drops by 2–8×. The hard part is keeping quality when a few outlier values stretch the range.'],
     hero: {
       steps: [

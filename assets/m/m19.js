@@ -71,7 +71,7 @@
     hero: {
       steps: [
         { title: 'Pixels', text: 'An image is a grid of pixel values. Far too many to treat each as a token: 224 × 224 × 3 = 150,528 numbers.' },
-        { title: 'Patches', text: 'A Vision Transformer cuts it into 16 × 16 patches. Each patch is flattened and linearly projected to one vector.', mech: 'Image [224, 224, 3] → [196 patches, 768 values] → [196, d_model].' },
+        { title: 'Patches', text: 'A Vision Transformer cuts it into patches of 16 × 16 pixels, a 14 × 14 grid. Each patch is flattened and linearly projected to one vector.', mech: 'Image [224, 224, 3] → [196 patches, 768 values] → [196, d_model].' },
         { title: 'Patch tokens', text: 'A vision encoder (CLIP, SigLIP) processes the patches with attention, then a projector maps them into the language model’s embedding space.' },
         { title: 'One queue', text: 'Image tokens and text tokens form one sequence. The LLM does not need to know which came from where; position embeddings mark 2-D layout.' },
         { title: 'Looking where it matters', text: 'When the question mentions the roof, attention from those text tokens concentrates on the roof patches.' },
