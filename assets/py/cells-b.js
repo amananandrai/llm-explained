@@ -117,7 +117,7 @@ def snr_db(x, xq):
 rows = []
 for bits in (8, 6, 4, 3):
     per_tensor = quantise(W, bits)
-    per_group = np.concatenate([quantise(W[:, j:j + 64], bits) for j in range(0, 128, 64)], axis=1)
+    per_group = np.stack([np.concatenate([quantise(row[j:j + 64], bits) for j in range(0, 128, 64)]) for row in W])   # one scale per 64 values
     rows.append((bits, snr_db(W, per_tensor), snr_db(W, per_group)))
     print(f"{bits}-bit: per-tensor SNR {rows[-1][1]:5.1f} dB, per-group(64) {rows[-1][2]:5.1f} dB")
 print(f"70B model at 4 bits: {70e9 * 4 / 8 / 2**30:.1f} GiB of weights")

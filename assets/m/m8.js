@@ -3,7 +3,7 @@
   const TYPES = ['Helpful, correct answer', 'Correct but curt', 'Rambling, padded', 'Continues the question as text', 'Confident but wrong', 'Flatters the user, agrees'];
   const PRE = [0.12, 0.1, 0.15, 0.35, 0.13, 0.15];
   const SFT = [0.38, 0.18, 0.14, 0.05, 0.12, 0.13];
-  const RM = [2.0, 1.0, 0.7, -2.0, -0.4, 1.7];      // learned (proxy) reward
+  const RM = [2.0, 1.0, 0.7, -2.0, -0.4, 2.4];      // learned (proxy) reward: scores flattery above a correct answer
   const TRUE = [2.0, 1.0, 0.2, -2.0, -1.8, -0.6];   // what we actually wanted
   const rl = (beta) => { const u = SFT.map((p, i) => p * Math.exp(RM[i] / beta)); const Z = u.reduce((a, b) => a + b, 0); return u.map((x) => x / Z); };
   const KL = (p, q) => p.reduce((a, x, i) => a + (x > 0 ? x * Math.log(x / q[i]) : 0), 0);
@@ -26,15 +26,15 @@
     let stop = () => {};
     function draw(step, t = 1) {
       clear(g);
-      const titles = ['Pretrained: P(answer type | “How do I reverse a list in Python?”)', 'After SFT on instruction data', 'A reward model scores each answer type', 'RL pushes mass toward high reward (β = 0.3)', 'RL with a strong KL leash (β = 2)', 'Too little leash: reward hacking (β = 0.1)'];
+      const titles = ['Pretrained: P(answer type | “How do I reverse a list in Python?”)', 'After SFT on instruction data', 'A reward model scores each answer type', 'RL pushes mass toward high reward (β = 1)', 'RL with a strong KL leash (β = 5)', 'Too little leash: reward hacking (β = 0.1)'];
       g.appendChild(s('text', { x: 10, y: 20, 'font-size': 12.5, text: titles[step], style: 'font-weight:600' }));
       const lerp = (a, b) => a.map((x, i) => x + (b[i] - x) * t);
       let d = PRE, ref = null;
       if (step === 1) d = lerp(PRE, SFT);
       if (step === 2) d = SFT;
-      if (step === 3) { d = lerp(SFT, rl(0.3)); ref = SFT; }
-      if (step === 4) { d = lerp(rl(0.3), rl(2)); ref = SFT; }
-      if (step === 5) { d = lerp(rl(2), rl(0.1)); ref = SFT; }
+      if (step === 3) { d = lerp(SFT, rl(1)); ref = SFT; }
+      if (step === 4) { d = lerp(rl(1), rl(5)); ref = SFT; }
+      if (step === 5) { d = lerp(rl(5), rl(0.1)); ref = SFT; }
       bars(g, 36, d, { ref, reward: step >= 2 });
       if (step >= 2) g.appendChild(s('text', { x: 514, y: 30, class: 'lbl', text: 'reward' }));
       if (step >= 3) g.appendChild(s('text', { x: 10, y: 236, class: 'lbl', text: `black tick = reference (SFT) model · KL from reference = ${fmt(KL(d, SFT), 2)} nats · true quality = ${fmt(E(d, TRUE), 2)}` }));
@@ -48,11 +48,11 @@
     const w = widget('The KL leash', 'Try it', 'Closed-form optimum of the KL-regularised objective on six answer types. “True quality” uses a separate hidden score that disagrees with the reward model on flattery and confident errors.');
     const ch = lineChart({ w: 560, h: 230 }); const ro = readout();
     const g = svg(560, 200);
-    const sb = slider({ label: 'β (leash strength)', min: -1.3, max: 1, step: 0.01, value: -0.5, fmt: (v) => (10 ** v).toFixed(2), oninput: draw });
+    const sb = slider({ label: 'β (leash strength)', min: -1.3, max: 1, step: 0.01, value: 0, fmt: (v) => (10 ** v).toFixed(2), oninput: draw });
     const curve = []; for (let e = -1.3; e <= 1; e += 0.02) { const p = rl(10 ** e); curve.push([10 ** e, E(p, RM), E(p, TRUE), KL(p, SFT)]); }
     function draw() {
       const b = 10 ** sb.value, p = rl(b);
-      ch.draw([{ pts: curve.map((c) => [c[0], c[1]]), color: 'var(--qdist)' }, { pts: curve.map((c) => [c[0], c[2]]), color: 'var(--pass)', dash: '5 4' }], { logx: true, xlabel: 'β (log)', ylabel: 'proxy reward (violet) · true quality (green dashed)', marks: [{ x: b }], ymin: 0.4, ymax: 2.1 });
+      ch.draw([{ pts: curve.map((c) => [c[0], c[1]]), color: 'var(--qdist)' }, { pts: curve.map((c) => [c[0], c[2]]), color: 'var(--pass)', dash: '5 4' }], { logx: true, xlabel: 'β (log)', ylabel: 'proxy reward (violet) · true quality (green dashed)', marks: [{ x: b }], ymin: -0.7, ymax: 2.5 });
       clear(g); bars(g, 10, p, { ref: SFT, color: 'var(--qdist)' });
       ro.set([['β', b.toFixed(2)], ['proxy reward', fmt(E(p, RM), 2), 'var(--qdist)'], ['true quality', fmt(E(p, TRUE), 2), 'var(--pass)'], ['KL to reference', fmt(KL(p, SFT), 2) + ' nats']]);
     }

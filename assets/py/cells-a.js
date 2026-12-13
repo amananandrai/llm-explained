@@ -203,7 +203,7 @@ import viz
 
 types = ["helpful", "curt", "rambling", "continues text", "confident wrong", "flattering"]
 ref   = np.array([.38, .18, .14, .05, .12, .13])        # SFT reference policy
-r_rm  = np.array([2.0, 1.0, 0.7, -2.0, -0.4, 1.7])      # learned reward (over-rates flattery)
+r_rm  = np.array([2.0, 1.0, 0.7, -2.0, -0.4, 2.4])      # learned reward (rates flattery above a correct answer)
 r_true= np.array([2.0, 1.0, 0.2, -2.0, -1.8, -0.6])     # what we actually wanted
 
 def optimum(beta):
@@ -212,7 +212,7 @@ def optimum(beta):
 betas = np.logspace(-1.3, 1, 50)
 proxy = [optimum(b) @ r_rm for b in betas]
 true  = [optimum(b) @ r_true for b in betas]
-for b in (2.0, 0.3, 0.05):
+for b in (5.0, 1.0, 0.1):                                # strong leash, sweet spot, reward hacking
     p = optimum(b); kl = np.sum(p * np.log(p / ref))
     print(f"beta {b:<5} KL {kl:5.2f}  proxy {p @ r_rm:5.2f}  true {p @ r_true:5.2f}  P(flattering) {p[5]:.2f}")
 
