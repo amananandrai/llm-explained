@@ -421,25 +421,25 @@
     if (cells && LLM.util.pyCell) root.appendChild(Object.assign(block('Run it yourself', 'Real Python with NumPy, running in your browser. Edit the code and press Run (or Ctrl+Enter). The first run downloads Python, about 10 MB, and later runs reuse it.', [].concat(cells).map(LLM.util.pyCell)), { id: 'run-python' }));
     if (def.leaves) root.appendChild(h('section', { class: 'block' }, h('div', { class: 'leaves' }, h('h3', null, 'What this picture leaves out'), h('ul', null, def.leaves.map((l) => h('li', null, rich(l)))))));
     if (def.quiz) root.appendChild(block('Check yourself', 'Three questions. Pick an answer to see why.', quiz(def.quiz)));
-    root.appendChild(block('Further reading', 'Primary sources for this module, from the build plan’s reference list. Links checked November 2026.', readingList(id, def.reading)));
+    root.appendChild(block('Further reading', 'Primary sources for this module. Links checked November 2026.', readingList(id, def.reading)));
     root.appendChild(pager(id));
     const op = onPage(root); if (op) root.querySelector('.mod-head').appendChild(op);
     enhanceCharts(root);
     return root;
   }
 
-  /* outline page for modules still in the build queue */
+  /* outline page: shown if a module's script fails to load */
   function outlinePage(id) {
     const m = PLAN.modules[id];
     const root = h('article', { class: 'wrap' });
     const covers = m.fields.find((f) => f.label === 'Covers');
     root.appendChild(h('header', { class: 'mod-head' }, crumbs(id), h('div', { class: 'eyebrow' }, 'Module ' + id, LLM.EMERGING.includes(id) ? '  ·  emerging' : ''), h('h1', { html: m.title })));
     const out = h('div', { class: 'outline' });
-    out.appendChild(h('div', { class: 'status-box' }, h('span', { class: 'badge queued' }, 'Outline'), h('span', null, 'This module’s interactive build is queued. Below is its full plan: what it will cover, the hero animation and the widgets.'),
+    out.appendChild(h('div', { class: 'status-box' }, h('span', { class: 'badge queued' }, 'Outline'), h('span', null, 'The interactive version of this page did not load. Below is its outline: what it covers, its animation and its widgets. Reloading the page usually fixes it.'),
       LLM.EMERGING.includes(id) ? h('span', { class: 'muted', style: { fontSize: '.88rem' } }, 'Includes 2026 techniques that are not yet widely replicated; claims are quoted as the authors’ own.') : null));
     m.fields.forEach((f) => {
       const t = f.label || 'Notes';
-      out.appendChild(h('section', { class: 'field' }, h('h3', null, t === 'Hero animation' ? 'Planned hero animation' : t === 'Interactives' ? 'Planned interactives' : t),
+      out.appendChild(h('section', { class: 'field' }, h('h3', null, t),
         f.text ? h('p', { html: f.text }) : null, f.sub.length ? h('ul', null, f.sub.map((x) => h('li', { html: x }))) : null));
     });
     m.notes.forEach((n) => out.appendChild(h('p', { html: n })));
@@ -447,7 +447,7 @@
     m.code.forEach((c) => out.appendChild(h('pre', { class: 'code' }, c)));
     if (m.maths.length) out.appendChild(h('section', { class: 'field' }, h('h3', null, 'Core maths'), m.maths.map((x) => tex(x))));
     root.appendChild(out);
-    root.appendChild(block('Further reading', 'Primary sources from the build plan’s reference list. Links checked November 2026.', readingList(id)));
+    root.appendChild(block('Further reading', 'Primary sources for this module. Links checked November 2026.', readingList(id)));
     root.appendChild(pager(id));
     return root;
   }
@@ -458,7 +458,7 @@
     const live = LLM.LIVE.includes(id);
     return h('a', { class: 'mod-card', href: '#m' + id },
       h('span', { class: 'num' }, h('span', null, id === '0-kl' ? 'M0 · sub-page' : 'M' + id), LLM.EMERGING.includes(id) ? h('span', { class: 'badge emerging' }, 'Emerging') : live ? h('span', { class: 'badge live' }, 'Interactive') : h('span', { class: 'badge queued' }, 'Outline')),
-      h('span', { class: 't' }, title(id)), h('span', { class: 'lbl muted', style: { fontSize: '.8rem', fontFamily: 'var(--f-mono)' } }, live ? 'Animation · widgets · Python · quiz' : 'Plan, maths & reading list'));
+      h('span', { class: 't' }, title(id)), h('span', { class: 'lbl muted', style: { fontSize: '.8rem', fontFamily: 'var(--f-mono)' } }, live ? 'Animation · widgets · Python · quiz' : 'Outline, maths & reading list'));
   }
   function curriculum() {
     return h('div', { class: 'parts' }, PLAN.parts.map((p) => {

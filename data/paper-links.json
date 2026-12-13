@@ -1,5 +1,5 @@
 {
-  "_note": "Links for the reference list in build-plan.md. Keys are the reference text exactly as it appears in the plan's papers table (without any existing link). A value may be one URL or a list of [label, url] pairs. Applied by scripts/build_data.py. Checked November 2026.",
+  "_note": "Links for the reference lists in data/curriculum.json. Keys are the reference text exactly as it appears in a \"refs\" entry there (without any existing link). A value may be one URL or a list of [label, url] pairs. Applied by scripts/build_data.py. Checked November 2026.",
   "Kullback & Leibler 1951": "https://doi.org/10.1214/aoms/1177729694",
   "Rumelhart, Hinton & Williams 1986 (backpropagation)": "https://doi.org/10.1038/323533a0",
   "Kingma & Ba 2014 (Adam)": "https://arxiv.org/abs/1412.6980",

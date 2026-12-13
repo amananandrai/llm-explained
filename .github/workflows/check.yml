@@ -20,7 +20,7 @@ jobs:
       - name: Syntax-check JavaScript
         run: for f in assets/*.js assets/m/*.js assets/py/*.js tests/*.js; do node --check "$f"; done
 
-      - name: Generated data matches the plan
+      - name: Generated data is up to date
         run: python3 scripts/build_data.py && git diff --exit-code assets/data.js
 
       - name: Run the Python cells
