@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Source for assets/og.png, the picture shown when a link to the site is shared (1200 × 630).
+     To regenerate: node scripts/og/render.js   (needs Playwright; see the file). -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+  :root { --paper: #f5f6f8; --surface: #fff; --ink: #18202f; --muted: #586174; --rule: #d9dde5; --q: #2563c9; --k: #d9700f; --v: #1d9455; --accent: #c4285f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; background: var(--paper); color: var(--ink); font-family: 'Bricolage Grotesque', sans-serif; overflow: hidden; }
+  .card { position: absolute; inset: 0; padding: 56px 64px 0; }
+  .brand { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; }
+  .mark { display: grid; grid-template-columns: repeat(3, 15px); gap: 4px; }
+  .mark i { width: 15px; height: 15px; border-radius: 4px; display: block; }
+  h1 { font-weight: 800; font-size: 74px; line-height: 1.02; letter-spacing: -0.028em; margin-top: 40px; max-width: 1000px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .demo { position: absolute; left: 0; right: 0; bottom: 0; height: 252px; background: var(--surface); border-top: 2px solid var(--rule); padding: 34px 64px 0; display: flex; gap: 48px; }
+  .left { flex: 1; }
+  .cap { font-family: 'IBM Plex Mono', monospace; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .toks { display: flex; gap: 10px; margin-top: 22px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 34px; }
+  .toks span { padding: 9px 16px 11px; border-radius: 10px; background: color-mix(in srgb, var(--c) 13%, white); border: 2px solid color-mix(in srgb, var(--c) 42%, white); }
+  .toks .gap { background: #fff; border: 2px dashed var(--ink); color: var(--muted); min-width: 108px; text-align: center; }
+  .note { font-family: 'Literata', serif; font-size: 22px; color: var(--muted); margin-top: 24px; white-space: nowrap; }
+  .bars { width: 380px; font-family: 'IBM Plex Mono', monospace; font-size: 22px; display: grid; grid-template-columns: 78px 1fr 62px; gap: 16px 14px; align-items: center; align-content: start; align-self: flex-start; margin-top: 2px; }
+  .bars b { font-weight: 500; }
+  .bars i { display: block; height: 24px; border-radius: 5px; background: var(--q); }
+  .bars span { color: var(--muted); text-align: right; }
+</style></head>
+<body><div class="card">
+  <div class="brand"><span class="mark"><i style="background:var(--q)"></i><i style="background:var(--k)"></i><i style="background:var(--v)"></i><i style="background:var(--k)"></i><i style="background:var(--v)"></i><i style="background:var(--q)"></i></span>LLM Explained</div>
+  <h1>See how a language model works, <em>one picture at a time.</em></h1>
+  <div class="demo">
+    <div class="left">
+      <div class="cap">It guesses the next word</div>
+      <div class="toks"><span style="--c:var(--q)">The</span><span style="--c:var(--k)">cat</span><span style="--c:var(--v)">sat</span><span style="--c:var(--q)">on</span><span style="--c:var(--k)">the</span><span class="gap">?</span></div>
+      <div class="note">A free, interactive course. Starts with no maths and no code.</div>
+    </div>
+    <div class="bars">
+      <b>mat</b><i style="width:100%"></i><span>61%</span>
+      <b>sofa</b><i style="width:25%;opacity:.75"></i><span>15%</span>
+      <b>floor</b><i style="width:15%;opacity:.6"></i><span>9%</span>
+      <b>roof</b><i style="width:7%;opacity:.45"></i><span>4%</span>
+    </div>
+  </div>
+</div></body></html>
