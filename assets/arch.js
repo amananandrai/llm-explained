@@ -140,7 +140,7 @@
     s('marker', { id: 'arR', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, s('path', { d: 'M0,0L10,5L0,10z', fill: 'var(--res)' })),
     s('marker', { id: 'arV', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, s('path', { d: 'M0,0L10,5L0,10z', fill: 'var(--v)' })));
 
-  const modLink = (id) => h('a', { href: '#m' + id, class: 'xref' }, `Module ${id} · ${LLM.title(String(id))}`);
+  const modLink = (id) => h('a', { href: LLM.href('m' + id), class: 'xref' }, `Module ${id} · ${LLM.title(String(id))}`);
   function infoPanel() {
     const el = h('div', { class: 'arch-info', 'aria-live': 'polite' });
     return { el, set(d) {
@@ -372,7 +372,7 @@
       ro.set([['total', human(c.total)], ['published', m.pub >= 1000 ? '≈1T' : m.pub + 'B', Math.abs(diff) < 0.03 ? 'var(--pass)' : 'var(--warn)'], ['active per token', e ? human(c.active) + (m.pubActive ? ` (published ${m.pubActive}B)` : '') : 'all'], ['KV cache per token', bytes(kv.bytesPerTok)]]);
       // concept chips
       clear(chips);
-      const chip = (label, mod) => chips.appendChild(h('a', { class: 'arch-chip', href: '#m' + mod, title: `Module ${mod} · ${LLM.title(String(mod))}` }, label, h('span', null, 'M' + mod)));
+      const chip = (label, mod) => chips.appendChild(h('a', { class: 'arch-chip', href: LLM.href('m' + mod), title: `Module ${mod} · ${LLM.title(String(mod))}` }, label, h('span', null, 'M' + mod)));
       chip(m.tok.replace(/ \(.*/, '') + ' tokeniser', 3); chip('RoPE', 5); chip(m.norm.includes('post') ? 'RMSNorm pre + post' : 'Pre-norm RMSNorm', 5); chip(m.act.replace(/ \(.*/, ''), 5);
       chip(m.kind === 'MLA' ? 'MLA' : m.KV === m.H ? 'Multi-head attention' : 'GQA', 10); chip('KV cache', 11);
       if (m.win) chip(m.win.pat === 'L' ? 'Sliding window' : 'Local + global layers', 6);
@@ -413,7 +413,7 @@
       ['Image input', 19, (m) => (m.multi ? yes() : no())],
     ];
     const head = ['Idea'].concat(MATRIX_MODELS.map((n) => n.replace(' (14B)', '').replace(' v0.1', '')));
-    const body = rows.map(([label, mod, f]) => [h('span', null, label, ' ', h('a', { href: '#m' + mod, class: 'xref', title: LLM.title(String(mod)) }, 'M' + mod))].concat(MATRIX_MODELS.map((n) => f(MODELS[n]))));
+    const body = rows.map(([label, mod, f]) => [h('span', null, label, ' ', h('a', { href: LLM.href('m' + mod), class: 'xref', title: LLM.title(String(mod)) }, 'M' + mod))].concat(MATRIX_MODELS.map((n) => f(MODELS[n]))));
     const t = table(head, body); t.classList.add('arch-matrix');
     const sizes = table(['Model', 'Total', 'Active per token', 'Layers × d', 'KV cache per token'], MATRIX_MODELS.map((n) => { const m = MODELS[n], c = count(m); return [n, human(c.total), m.moe ? human(c.active) : 'all', `${m.L} × ${m.d.toLocaleString()}`, bytes(kvCache(m).bytesPerTok)]; }), { num: [1, 2, 3, 4] });
     w.body.append(t, h('div', { class: 'eyebrow' }, 'Sizes computed from the same configs (16-bit cache values)'), sizes);
@@ -474,7 +474,7 @@
     g.setAttribute('viewBox', `0 ${Math.floor(p._top - 10)} ${W} ${H - Math.floor(p._top - 10)}`);
     const legend = h('div', { class: 'gal-legend' }, segs.map((x) => h('span', null, h('i', { style: { background: x.color } }), `${x.n} × ${x.label}`)));
     const facts = [['Released', `${m.date} · ${m.org}`], ['Size', m.scale], ['Type', m.type], ['Attention', m.attn], ['Layers', m.mix], ['KV cache per token (16-bit)', m.kv], ['Context', m.ctx ? m.ctx + ' tokens' : null], ['Vocabulary', m.vocab], ['Licence', m.lic]].filter((r) => r[1]);
-    const chips = h('div', { class: 'arch-chips' }, m.tags.filter((k) => TAGS[k]).map((k) => h('a', { class: 'arch-chip', href: '#m' + TAGS[k][1], title: `Closest module: ${TAGS[k][1]} · ${LLM.title(String(TAGS[k][1]))}` }, TAGS[k][0], h('span', null, 'M' + TAGS[k][1]))));
+    const chips = h('div', { class: 'arch-chips' }, m.tags.filter((k) => TAGS[k]).map((k) => h('a', { class: 'arch-chip', href: LLM.href('m' + TAGS[k][1]), title: `Closest module: ${TAGS[k][1]} · ${LLM.title(String(TAGS[k][1]))}` }, TAGS[k][0], h('span', null, 'M' + TAGS[k][1]))));
     const links = [m.cfg && h('a', { href: m.cfg, target: '_blank', rel: 'noopener' }, 'Config'), m.rep && h('a', { href: m.rep, target: '_blank', rel: 'noopener' }, 'Technical report')].filter(Boolean);
     return h('div', { class: 'gal-detail' },
       h('div', { class: 'arch-fig' }, g, h('p', { class: 'note-sim' }, 'Schematic. The labelled parts come from the gallery data; the block order is the standard pre-norm layout.')),
@@ -488,7 +488,7 @@
     const w = widget('Architecture gallery', 'Browse');
     const status = h('p', { class: 'muted' }, 'Loading the gallery…');
     w.body.appendChild(status);
-    const load = window.GALLERY ? Promise.resolve() : new Promise((res, rej) => { const sc = h('script', { src: 'assets/gallery.js' }); sc.onload = res; sc.onerror = rej; document.body.appendChild(sc); });
+    const load = window.GALLERY ? Promise.resolve() : new Promise((res, rej) => { const sc = h('script', { src: LLM.asset('assets/gallery.js') }); sc.onload = res; sc.onerror = rej; document.body.appendChild(sc); });
     load.then(() => {
       const { meta, models } = window.GALLERY;
       let q = '', type = 'All', fam = 'all', order = 'new', shown = 18, open = null;
@@ -531,7 +531,7 @@
     const P = (t) => h('p', { html: t });
     const sec = (title, sub, kids) => h('section', { class: 'block' }, h('h2', null, title), sub ? h('p', { class: 'sub', html: sub }) : null, kids);
     const root = h('article', { class: 'wrap' },
-      h('header', { class: 'mod-head' }, h('div', { class: 'crumbs' }, h('a', { href: '#map' }, 'Curriculum'), '/', h('span', null, 'Reference')), h('div', { class: 'eyebrow' }, 'Architecture atlas'), h('h1', null, 'The transformer and the open models built on it'),
+      h('header', { class: 'mod-head' }, h('div', { class: 'crumbs' }, h('a', { href: LLM.href('map') }, 'Curriculum'), '/', h('span', null, 'Reference')), h('div', { class: 'eyebrow' }, 'Architecture atlas'), h('h1', null, 'The transformer and the open models built on it'),
         h('p', { class: 'hook' }, 'One diagram, drawn three times as the design evolved, then redrawn for each open-weight model so you can see exactly which ideas each one uses. A gallery of 120 more follows.')),
       h('div', { class: 'prose' }, P('Every large language model you can download today is the same machine: a stack of identical blocks, each with an attention layer and a feed-forward layer joined by a residual stream. The models differ in a short list of part choices. This page shows the machine first, then each model as a set of choices, with a link from every part to the module that teaches it.')),
       h('section', { class: 'block', style: { borderTop: '0' } }, h('h2', null, '1 · The transformer'), h('p', { class: 'sub' }, 'Switch between the 2017 original, the GPT-style decoder and the block used by today’s open models. Click a block to see what it does.'), transformerDiagram()),

@@ -77,7 +77,7 @@
       if (!shown.some(([, i]) => i === sel)) sel = shown[0][1];
       append(clear(list), shown.map(([e, i]) => h('button', { type: 'button', class: 'btn', 'aria-pressed': String(i === sel), style: { justifyContent: 'flex-start', textAlign: 'left', gap: '12px', borderColor: i === sel ? 'var(--ink)' : null, borderLeft: `5px solid ${KINDS[e[2]][1]}` }, onclick: () => { sel = i; draw(); } }, h('b', { style: { fontFamily: 'var(--f-mono)', minWidth: '3em' } }, String(e[0])), h('span', null, e[1]))));
       const e = EVENTS[sel], page = e[4];
-      append(clear(detail), [h('span', { class: 'eyebrow' }, e[0] + ' · ' + KINDS[e[2]][0]), h('p', { style: { fontFamily: 'var(--f-body)', fontWeight: '400', fontSize: '1rem' } }, e[3]), page ? h('a', { href: '#m' + page }, 'On this site: ' + (page[0] === 's' ? 'Start here ' + page.slice(1) : 'Module ' + page) + ' · ' + LLM.title(page) + ' →') : null]);
+      append(clear(detail), [h('span', { class: 'eyebrow' }, e[0] + ' · ' + KINDS[e[2]][0]), h('p', { style: { fontFamily: 'var(--f-body)', fontWeight: '400', fontSize: '1rem' } }, e[3]), page ? h('a', { href: LLM.href('m' + page) }, 'On this site: ' + (page[0] === 's' ? 'Start here ' + page.slice(1) : 'Module ' + page) + ' · ' + LLM.title(page) + ' →') : null]);
     }
     w.body.append(pick.el, h('div', { class: 'w-split' }, list, detail));
     draw();

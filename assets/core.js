@@ -7,6 +7,20 @@
   const SVGNS = 'http://www.w3.org/2000/svg';
   const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Routing. A hosted build gives every page its own address (/m5): scripts/build_pages.js sets LLM_BASE for that.
+     Without it (dev.html, a single-file copy, file://) the route lives in the hash (#m5). */
+  const BASE = typeof window.LLM_BASE === 'string' && /^https?:$/.test(location.protocol) ? window.LLM_BASE : null;
+  const ROUTE = /^(?:map|glossary|arch|m\d+(?:-kl)?|ms\d+)?$/;
+  const hrefTo = (LLM.href = (r) => (BASE === null ? '#' + r : BASE + r));
+  LLM.asset = (p) => (BASE === null ? p : BASE + p);
+  function route() {
+    if (BASE === null) return location.hash.replace(/^#/, '');
+    let p = location.pathname;
+    try { p = decodeURIComponent(p); } catch (e) { /* keep the raw path */ }
+    p = p.startsWith(BASE) ? p.slice(BASE.length) : p.replace(/^\/+/, '');
+    return p.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '');
+  }
+
   // Which modules have a full interactive build (the beta: Parts 1–2).
   // Part 0 ("Start here") pages have ids s1, s2, …; they come first and have no maths or Python.
   LLM.START = ((PLAN.parts.find((p) => p.n === 0) || {}).modules || []).slice();
@@ -335,13 +349,13 @@
     const prev = LLM.ORDER[i - 1], next = LLM.ORDER[i + 1];
     const lab = label;
     return h('nav', { class: 'pager', 'aria-label': 'Module navigation' },
-      prev ? h('a', { href: '#m' + prev }, h('span', null, '← ' + lab(prev)), h('b', null, title(prev))) : h('span'),
-      next ? h('a', { class: 'next', href: '#m' + next }, h('span', null, lab(next) + ' →'), h('b', null, title(next))) : h('span'));
+      prev ? h('a', { href: hrefTo('m' + prev) }, h('span', null, '← ' + lab(prev)), h('b', null, title(prev))) : h('span'),
+      next ? h('a', { class: 'next', href: hrefTo('m' + next) }, h('span', null, lab(next) + ' →'), h('b', null, title(next))) : h('span'));
   }
   function partOf(id) { const m = PLAN.modules[id.split('-')[0]]; return PLAN.parts.find((p) => p.n === m.part); }
   function crumbs(id) {
     const p = partOf(id);
-    return h('div', { class: 'crumbs' }, h('a', { href: '#map' }, 'Curriculum'), '/', h('span', null, p.n === 8 ? 'Capstone' : `Part ${p.n} · ${p.title}`));
+    return h('div', { class: 'crumbs' }, h('a', { href: hrefTo('map') }, 'Curriculum'), '/', h('span', null, p.n === 8 ? 'Capstone' : `Part ${p.n} · ${p.title}`));
   }
   function block(titleText, sub, kids, cls) {
     return h('section', { class: 'block ' + (cls || '') }, h('h2', null, titleText), sub ? h('p', { class: 'sub' }, rich(sub)) : null, kids);
@@ -463,7 +477,7 @@
   const PART_NOTES = { 0: 'No maths, no code', 1: 'Strict sequence', 2: 'Strict sequence', 3: 'Any order', 4: 'Any order', 5: 'Pipeline order', 6: 'Start with Module 27', 7: 'Any order', 8: 'Reuses every earlier component' };
   function modCard(id) {
     const live = LLM.LIVE.includes(id);
-    return h('a', { class: 'mod-card', href: '#m' + id },
+    return h('a', { class: 'mod-card', href: hrefTo('m' + id) },
       h('span', { class: 'num' }, h('span', null, isStart(id) ? 'Start ' + id.slice(1) : id === '0-kl' ? 'M0 · sub-page' : 'M' + id), LLM.EMERGING.includes(id) ? h('span', { class: 'badge emerging' }, 'Emerging') : live ? h('span', { class: 'badge live' }, 'Interactive') : h('span', { class: 'badge queued' }, 'Outline')),
       h('span', { class: 't' }, title(id)), h('span', { class: 'lbl muted', style: { fontSize: '.8rem', fontFamily: 'var(--f-mono)' } }, isStart(id) ? 'Animation · widget · quiz' : live ? 'Animation · widgets · Python · quiz' : 'Outline, maths & reading list'));
   }
@@ -472,7 +486,7 @@
       const ids = p.n === 1 ? ['0', '0-kl'].concat(p.modules.slice(1)) : p.modules;
       return h('section', null, h('div', { class: 'part-head' }, h('span', { class: 'eyebrow' }, p.n === 8 ? 'Capstone' : 'Part ' + p.n), h('h3', null, p.title), h('span', { class: 'note' }, '· ' + PART_NOTES[p.n])), h('div', { class: 'mod-grid' }, ids.map(modCard)));
     }).concat(h('section', null, h('div', { class: 'part-head' }, h('span', { class: 'eyebrow' }, 'Reference'), h('h3', null, 'Look things up'), h('span', { class: 'note' }, '· Any time')),
-      h('div', { class: 'mod-grid' }, h('a', { class: 'mod-card', href: '#arch' }, h('span', { class: 'num' }, h('span', null, 'Atlas'), h('span', { class: 'badge live' }, 'Interactive')), h('span', { class: 't' }, 'Architecture atlas'), h('span', { class: 'lbl muted', style: { fontSize: '.8rem', fontFamily: 'var(--f-mono)' } }, 'Transformer + 14 open models'))))));
+      h('div', { class: 'mod-grid' }, h('a', { class: 'mod-card', href: hrefTo('arch') }, h('span', { class: 'num' }, h('span', null, 'Atlas'), h('span', { class: 'badge live' }, 'Interactive')), h('span', { class: 't' }, 'Architecture atlas'), h('span', { class: 'lbl muted', style: { fontSize: '.8rem', fontFamily: 'var(--f-mono)' } }, 'Transformer + 14 open models'))))));
   }
   const LEGEND = [['var(--fwd)', 'Forward pass (solid arrows)'], ['var(--grad)', 'Gradients (dashed, amber)'], ['var(--q)', 'Query · Q'], ['var(--k)', 'Key · K'], ['var(--v)', 'Value · V'], ['var(--res)', 'Residual stream'], ['var(--qdist)', 'Distribution Q in KL (filled violet)'], ['var(--kv)', 'KV cache blocks'], ['var(--pass)', 'Pass'], ['var(--warn)', 'Needs review'], ['var(--fail)', 'Fail']];
   function heroAttention() {
@@ -504,10 +518,10 @@
     return h('figure', { class: 'hero-viz', style: { margin: 0 } }, g, h('figcaption', null, 'Hover a row: each token’s attention over the tokens before it. Module 5 builds this matrix from real numbers, one cell at a time.'));
   }
   const WAYS = [
-    ['#ms1', 'No technical background', 'Start here', 'Six short pages with no maths and no code: what a language model does, what is inside it, how a chat works and why it gets things wrong. Five optional extras follow.', 'Part 0'],
-    ['#m0', 'Know some Python', 'Start from the foundations', 'Vectors, training, tokens and embeddings, with a little school maths.', 'Modules 0–4'],
+    [hrefTo('ms1'), 'No technical background', 'Start here', 'Six short pages with no maths and no code: what a language model does, what is inside it, how a chat works and why it gets things wrong. Five optional extras follow.', 'Part 0'],
+    [hrefTo('m0'), 'Know some Python', 'Start from the foundations', 'Vectors, training, tokens and embeddings, with a little school maths.', 'Modules 0–4'],
     ['#m5', 'Know some ML', 'Go straight to the transformer', 'Attention, the block, the three shapes and how a GPT generates text.', 'Modules 5–9'],
-    ['#arch', 'Want the big picture', 'See real models as diagrams', 'The transformer block by block, then DeepSeek, Qwen, Mistral, Llama and others drawn from their configs.', 'Architecture atlas'],
+    [hrefTo('arch'), 'Want the big picture', 'See real models as diagrams', 'The transformer block by block, then DeepSeek, Qwen, Mistral, Llama and others drawn from their configs.', 'Architecture atlas'],
     ['#m21', 'Building products', 'Retrieval, agents and production', 'RAG pipelines, agent harnesses, evaluation and safety.', 'Modules 21–40'],
   ];
   function homePage() {
@@ -517,7 +531,7 @@
     root.appendChild(h('section', { class: 'wrap hero' },
       h('div', null, h('span', { class: 'eyebrow' }, '42 modules · 7 parts · a no-maths start · free'), h('h1', null, 'See how a language model works, one picture at a time.'),
         h('p', { class: 'lede' }, 'From why RNNs hit a wall to how a production agent retrieves, reasons, acts and is evaluated. Every concept appears as an interactive picture before its equation, at toy scale: 4‑dimensional embeddings and five‑token sentences, so every number fits on screen.'),
-        h('div', { class: 'cta' }, last ? h('a', { class: 'btn primary', href: '#m' + last }, 'Resume ' + label(last).replace(' sub-page', '')) : h('a', { class: 'btn primary', href: '#m0' }, 'Start with Module 0'), h('a', { class: 'btn', href: '#ms1' }, 'New to this? Start here'), h('a', { class: 'btn', href: '#map' }, 'Browse the curriculum'))),
+        h('div', { class: 'cta' }, last ? h('a', { class: 'btn primary', href: hrefTo('m' + last) }, 'Resume ' + label(last).replace(' sub-page', '')) : h('a', { class: 'btn primary', href: hrefTo('m0') }, 'Start with Module 0'), h('a', { class: 'btn', href: hrefTo('ms1') }, 'New to this? Start here'), h('a', { class: 'btn', href: hrefTo('map') }, 'Browse the curriculum'))),
       heroAttention()));
     root.appendChild(h('section', { class: 'wrap section' }, h('h2', null, 'Where to start'), h('p', null, 'Five ways in, depending on what you already know.'),
       h('div', { class: 'ways' }, WAYS.map(([href, who, t2, d, where]) => h('a', { class: 'way', href }, h('span', { class: 'eyebrow' }, who), h('b', null, t2), h('span', { class: 'd' }, d), h('span', { class: 'go' }, where + ' →'))))));
@@ -600,7 +614,7 @@
     glClose();
     const g = GLOSS.find(el.getAttribute('data-term')); if (!g) return;
     glFor = el; el.setAttribute('aria-expanded', 'true');
-    glPop = h('span', { class: 'gl-pop', role: 'note' }, h('b', null, g.term), h('span', null, g.def), h('a', { href: '#m' + g.see }, 'Explained in ' + pageLabel(g.see) + ' →'));
+    glPop = h('span', { class: 'gl-pop', role: 'note' }, h('b', null, g.term), h('span', null, g.def), h('a', { href: hrefTo('m' + g.see) }, 'Explained in ' + pageLabel(g.see) + ' →'));
     el.after(glPop); glPlace();
   }
   function glossaryEvents() {
@@ -621,7 +635,7 @@
     root.appendChild(h('nav', { class: 'onpage', 'aria-label': 'Jump to a letter' }, h('span', { class: 'eyebrow' }, 'Jump to'), letters.map((L) => h('button', { type: 'button', onclick: () => { const el = document.getElementById('gl-' + L); if (el) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); } }, L))));
     letters.forEach((L) => root.appendChild(h('section', { class: 'block', id: 'gl-' + L }, h('h2', null, L), h('dl', { class: 'gloss' }, items.filter((g) => g.term[0].toUpperCase() === L).map((g) => [
       h('dt', null, g.term, (g.also || []).length ? h('span', { class: 'muted' }, ' · also: ' + g.also.join(', ')) : null),
-      h('dd', null, g.def + ' ', h('a', { href: '#m' + g.see }, pageLabel(g.see)))])))));
+      h('dd', null, g.def + ' ', h('a', { href: hrefTo('m' + g.see) }, pageLabel(g.see)))])))));
     return root;
   }
 
@@ -631,7 +645,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (skip(n) || !CITE_TEST.test(n.textContent) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     const ext = (url, text) => h('a', { href: url, target: '_blank', rel: 'noopener', class: 'cite' }, text);
-    const mod = (n, text) => (PLAN.modules[n] && n !== (id || '').split('-')[0] ? h('a', { href: '#m' + n, class: 'xref', title: LLM.title(n) }, text) : document.createTextNode(text));
+    const mod = (n, text) => (PLAN.modules[n] && n !== (id || '').split('-')[0] ? h('a', { href: hrefTo('m' + n), class: 'xref', title: LLM.title(n) }, text) : document.createTextNode(text));
     nodes.forEach((node) => {
       const s2 = node.textContent, frag = document.createDocumentFragment(); let last = 0, m; CITE_RE.lastIndex = 0;
       while ((m = CITE_RE.exec(s2))) {
@@ -656,18 +670,18 @@
     const close = () => { panel.hidden = true; bar.btn.setAttribute('aria-expanded', 'false'); };
     const toggle = () => { const open = panel.hidden; panel.hidden = !open; bar.btn.setAttribute('aria-expanded', String(open)); if (open) { const cur = panel.querySelector('[aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest' }); } };
     bar.close = close;
-    bar.links = [h('a', { class: 'nav-link', href: '#map' }, 'Curriculum'), h('a', { class: 'nav-link', href: '#arch' }, 'Architectures')];
+    bar.links = [h('a', { class: 'nav-link', href: hrefTo('map') }, 'Curriculum'), h('a', { class: 'nav-link', href: hrefTo('arch') }, 'Architectures')];
     bar.label = h('span', null, 'Modules');
     bar.btn = h('button', { type: 'button', class: 'nav-menu', 'aria-expanded': 'false', 'aria-controls': 'menu', onclick: toggle }, bar.label, h('span', { class: 'caret', 'aria-hidden': 'true' }, '▾'));
     bar.go = h('a', { class: 'btn primary nav-go' });
     append(nav, [bar.links, bar.btn, bar.go]);
     const link = (href, text, n) => h('a', { href }, n != null ? h('span', { class: 'n' }, n) : null, h('span', null, text));
     panel.appendChild(h('div', { class: 'menu-in' },
-      h('div', { class: 'menu-top' }, link('#', 'Home'), link('#map', 'Curriculum'), link('#arch', 'Architecture atlas')),
+      h('div', { class: 'menu-top' }, link(hrefTo(''), 'Home'), link(hrefTo('map'), 'Curriculum'), link(hrefTo('arch'), 'Architecture atlas')),
       h('div', { class: 'menu-grid' }, PLAN.parts.map((p) => {
         const ids = p.n === 1 ? ['0', '0-kl'].concat(p.modules.slice(1)) : p.modules;
-        return h('section', null, h('div', { class: 'eyebrow' }, p.n === 8 ? 'Capstone' : 'Part ' + p.n), h('h4', null, p.title), ids.map((id) => link('#m' + id, title(id), isStart(id) ? 'S' + id.slice(1) : id === '0-kl' ? '0b' : id)));
-      }), h('section', null, h('div', { class: 'eyebrow' }, 'Reference'), h('h4', null, 'Look things up'), link('#arch', 'Architecture atlas', '◆'), link('#map', 'Curriculum map', '◆')))));
+        return h('section', null, h('div', { class: 'eyebrow' }, p.n === 8 ? 'Capstone' : 'Part ' + p.n), h('h4', null, p.title), ids.map((id) => link(hrefTo('m' + id), title(id), isStart(id) ? 'S' + id.slice(1) : id === '0-kl' ? '0b' : id)));
+      }), h('section', null, h('div', { class: 'eyebrow' }, 'Reference'), h('h4', null, 'Look things up'), link(hrefTo('arch'), 'Architecture atlas', '◆'), link(hrefTo('map'), 'Curriculum map', '◆')))));
     panel.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { close(); bar.btn.focus(); } });
     document.addEventListener('click', (e) => { if (!panel.hidden && !e.target.closest('.topbar')) close(); });
@@ -676,13 +690,13 @@
     if (!bar.btn) return;
     bar.close();
     const m = raw.match(/^m(\d+(?:-kl)?|s\d+)$/), id = m && LLM.ORDER.includes(m[1]) ? m[1] : null;
-    bar.links.forEach((a) => (a.getAttribute('href') === '#' + raw ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    document.querySelectorAll('#menu a').forEach((a) => (raw && a.getAttribute('href') === '#' + raw ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    bar.links.forEach((a) => (a.getAttribute('href') === hrefTo(raw) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    document.querySelectorAll('#menu a').forEach((a) => (raw && a.getAttribute('href') === hrefTo(raw) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     bar.label.textContent = id ? (isStart(id) ? 'Start ' + id.slice(1) : id === '0-kl' ? 'Module 0 · KL' : 'Module ' + id) : 'Modules';
     bar.btn.classList.toggle('on', !!id);
     if (id) { try { localStorage.setItem('llmx-last', id); } catch (e) {} }
     const next = id ? LLM.ORDER[LLM.ORDER.indexOf(id) + 1] : null, last = lastVisited();
-    const [href, text, short] = id ? (next ? ['#m' + next, 'Next: ' + (isStart(next) ? label(next) : 'Module ' + next.split('-')[0] + (next === '0-kl' ? ' · KL' : '')) + ' →', 'Next →'] : ['#map', 'Back to the curriculum', 'Curriculum']) : last ? ['#m' + last, 'Resume ' + label(last).replace(' sub-page', ''), 'Resume'] : ['#m0', 'Start learning', 'Start'];
+    const [href, text, short] = id ? (next ? [hrefTo('m' + next), 'Next: ' + (isStart(next) ? label(next) : 'Module ' + next.split('-')[0] + (next === '0-kl' ? ' · KL' : '')) + ' →', 'Next →'] : [hrefTo('map'), 'Back to the curriculum', 'Curriculum']) : last ? [hrefTo('m' + last), 'Resume ' + label(last).replace(' sub-page', ''), 'Resume'] : [hrefTo('m0'), 'Start learning', 'Start'];
     bar.go.setAttribute('href', href); bar.go.setAttribute('aria-label', text);
     clear(bar.go).append(h('span', { class: 'long' }, text), h('span', { class: 'short' }, short));
   }
@@ -694,15 +708,27 @@
     if (!loaded[file]) loaded[file] = new Promise((res, rej) => { const sc = h('script', { src: file }); sc.onload = res; sc.onerror = rej; document.body.appendChild(sc); });
     return loaded[file];
   }
-  function cellFile(id) { const n = parseInt(id, 10); return 'assets/py/cells-' + (n <= 9 ? 'a' : n <= 20 ? 'b' : 'c') + '.js'; }
+  function cellFile(id) { const n = parseInt(id, 10); return LLM.asset('assets/py/cells-') + (n <= 9 ? 'a' : n <= 20 ? 'b' : 'c') + '.js'; }
   function loadModule(id) {
-    const py = isStart(id) ? null : Promise.all([loadScriptOnce('assets/pycell.js'), loadScriptOnce(cellFile(id))]).catch(() => null); // optional extras; Part 0 has no Python
-    return Promise.all([loadScriptOnce('assets/m/m' + id + '.js'), py]).then(() => LLM.modules[id]);
+    const py = isStart(id) ? null : Promise.all([loadScriptOnce(LLM.asset('assets/pycell.js')), loadScriptOnce(cellFile(id))]).catch(() => null); // optional extras; Part 0 has no Python
+    return Promise.all([loadScriptOnce(LLM.asset('assets/m/m' + id + '.js')), py]).then(() => LLM.modules[id]);
   }
   LLM.mod = (id, def) => { LLM.modules[id] = def; };
   let current = null;
+  /* Prose written as HTML strings links to other pages as #m5. On a hosted build, turn those into real addresses. */
+  function fixLinks(root) {
+    if (BASE === null) return;
+    root.querySelectorAll('a[href^="#"]').forEach((a) => { const r = a.getAttribute('href').slice(1); if (ROUTE.test(r)) a.setAttribute('href', BASE + r); });
+  }
+  function notFoundPage() {
+    return h('div', { class: 'wrap', style: { padding: '60px 0' } }, h('div', { class: 'eyebrow' }, 'Page not found'), h('h1', null, 'There is no page at this address'),
+      h('p', { class: 'muted' }, 'The link may be mistyped, or the page may have moved.'),
+      h('div', { class: 'cta', style: { display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '18px' } }, h('a', { class: 'btn primary', href: hrefTo('') }, 'Go to the home page'), h('a', { class: 'btn', href: hrefTo('map') }, 'Browse the curriculum')));
+  }
+  let shown = null;
   function render() {
-    const raw = location.hash.replace(/^#/, '');
+    const raw = route();
+    shown = raw;
     const el = app();
     glClose();
     if (current && current._cleanup) current._cleanup();
@@ -712,21 +738,55 @@
     const m = raw.match(/^m(\d+(?:-kl)?|s\d+)$/);
     if (m && (PLAN.modules[m[1]] || m[1] === '0-kl')) {
       const id = m[1];
-      document.title = 'LLM Explained · ' + title(id);
+      document.title = title(id) + ' · LLM Explained';
       if (LLM.LIVE.includes(id)) {
-        clear(el).appendChild(h('div', { class: 'wrap', style: { padding: '60px 0' } }, h('p', { class: 'muted' }, 'Loading module…')));
-        loadModule(id).then((def) => { if (location.hash.replace(/^#/, '') !== raw) return; const page = modulePage(id, def); clear(el).appendChild(page); linkify(page, id); glossify(page, id); setDepth(depth); window.scrollTo(0, 0); })
+        // A hosted page arrives with its title and introduction already in the HTML; leave that up until the module is ready.
+        const ready = el.querySelector('[data-static]');
+        if (!ready || ready.getAttribute('data-static') !== raw) clear(el).appendChild(h('div', { class: 'wrap', style: { padding: '60px 0' } }, h('p', { class: 'muted' }, 'Loading module…')));
+        loadModule(id).then((def) => { if (route() !== raw) return; const page = modulePage(id, def); clear(el).appendChild(page); linkify(page, id); glossify(page, id); fixLinks(page); setDepth(depth); window.scrollTo(0, 0); })
           .catch((err) => { console.error('Module ' + id + ' failed to load; showing its outline instead.', err); clear(el).appendChild(outlinePage(id.split('-')[0])); });
         return;
       }
       view = outlinePage(id);
-    } else if (raw === 'arch' && LLM.arch) { view = LLM.arch.page(); linkify(view); document.title = 'LLM Explained · Architecture atlas'; }
-    else if (raw === 'map') { view = mapPage(); document.title = 'LLM Explained · Curriculum'; }
-    else if (raw === 'glossary') { view = glossaryPage(); document.title = 'LLM Explained · Glossary'; }
+    } else if (raw === 'arch' && LLM.arch) { view = LLM.arch.page(); linkify(view); document.title = 'Architecture atlas · LLM Explained'; }
+    else if (raw === 'map') { view = mapPage(); document.title = 'Curriculum · LLM Explained'; }
+    else if (raw === 'glossary') { view = glossaryPage(); document.title = 'Glossary · LLM Explained'; }
+    else if (raw && BASE !== null) { view = notFoundPage(); document.title = 'Page not found · LLM Explained'; }
     else { view = homePage(); document.title = 'LLM Explained'; }
     clear(el).appendChild(view);
+    fixLinks(view);
     setDepth(depth);
     window.scrollTo(0, 0);
   }
-  LLM.start = () => { document.body.dataset.depth = depth; buildTopbar(); glossaryEvents(); window.addEventListener('hashchange', render); render(); };
+
+  /* Hosted build only. An old link (/#m5), or an in-page link that still uses the hash, moves to the page's own address. */
+  function adoptHash() {
+    const r = location.hash.replace(/^#/, '');
+    if (!r || !ROUTE.test(r)) return false;
+    history.replaceState(null, '', BASE + r);
+    return true;
+  }
+  function onHistory() { if (adoptHash() || route() !== shown) render(); }
+  /* Follow links between pages without reloading the site. Anything unusual (new tab, download, another site) is left to the browser. */
+  function onLinkClick(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.getAttribute('target') || a.hasAttribute('download')) return;
+    const raw = a.getAttribute('href');
+    let r = null;
+    if (raw.charAt(0) === '#') r = raw.slice(1);
+    else { let u; try { u = new URL(raw, location.href); } catch (err) { return; } if (u.origin === location.origin && !u.search && !u.hash && u.pathname.startsWith(BASE)) r = u.pathname.slice(BASE.length).replace(/\/+$/, ''); }
+    if (r === null || !ROUTE.test(r)) return;
+    e.preventDefault();
+    if (r === route()) { window.scrollTo(0, 0); return; }
+    history.pushState(null, '', BASE + r);
+    render();
+  }
+
+  LLM.start = () => {
+    document.body.dataset.depth = depth; buildTopbar(); glossaryEvents();
+    if (BASE === null) window.addEventListener('hashchange', render);
+    else { adoptHash(); fixLinks(document.body); window.addEventListener('popstate', onHistory); window.addEventListener('hashchange', onHistory); document.addEventListener('click', onLinkClick); }
+    render();
+  };
 })();
