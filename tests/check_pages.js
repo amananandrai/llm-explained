@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 
 const DIST = path.join(__dirname, '..', 'dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
-const ROUTES = ['', 'map', 'glossary', 'arch', ...Array.from({ length: 6 }, (_, i) => 'ms' + (i + 1)), 'm0', 'm0-kl', ...Array.from({ length: 41 }, (_, i) => 'm' + (i + 1))];
+const ROUTES = ['', 'map', 'glossary', 'arch', ...Array.from({ length: 11 }, (_, i) => 'ms' + (i + 1)), 'm0', 'm0-kl', ...Array.from({ length: 41 }, (_, i) => 'm' + (i + 1))];
 const VIEWPORTS = [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phone', width: 390, height: 844 }];
 
 function serve() {

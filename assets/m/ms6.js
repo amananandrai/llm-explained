@@ -152,7 +152,8 @@
       { q: 'You tell a chatbot your home address. What is certainly true?', opts: ['The model’s dials now contain your address', 'Everyone using the model can now ask for it', 'It was sent to the provider’s app; what happens next depends on its settings and policy', 'It is deleted when you close the tab'], a: 2, why: 'The chat goes to the app. Storage and later use depend on the provider and your settings; the model itself is unchanged.' },
     ],
     reading: [
-      'You have finished Part 0. <a href="#m0">Module 0 · Maths primer</a> starts the full course, or go to the <a href="#map">curriculum</a> and pick a part.',
+      'You have finished the six core pages. Five optional extras follow, in any order: <a href="#ms7">image generators</a>, <a href="#ms8">“thinking” models</a>, <a href="#ms9">where models run and what they cost</a>, <a href="#ms10">five questions people ask</a> and <a href="#ms11">a short history</a>.',
+      '<a href="#m0">Module 0 · Maths primer</a> starts the full course, or go to the <a href="#map">curriculum</a> and pick a part.',
       '<a href="#m39">Module 39 · Safety, alignment and interpretability</a> covers hallucination, calibration and attacks on models.',
       '<a href="#m25">Module 25 · The seven types of RAG</a> is the engineering behind “put the source on the desk”.',
       '<a href="#m37">Module 37 · Benchmarking and evaluation</a> shows how reliability is measured.',

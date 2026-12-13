@@ -589,5 +589,32 @@
   ],
   "def": "A fluent answer that is wrong or made up.",
   "see": "s6"
+ },
+ {
+  "term": "diffusion model",
+  "also": [
+   "diffusion models"
+  ],
+  "def": "A model that makes a picture by starting from random static and removing noise a little at a time.",
+  "see": "s7"
+ },
+ {
+  "term": "reasoning model",
+  "also": [
+   "reasoning models",
+   "thinking model",
+   "thinking models"
+  ],
+  "def": "A language model trained to write out its working before giving a final answer.",
+  "see": "s8"
+ },
+ {
+  "term": "API",
+  "also": [
+   "APIs"
+  ],
+  "def": "The doorway programs use to send text to a model and get text back, without a chat window.",
+  "see": "s9",
+  "cs": true
  }
 ]

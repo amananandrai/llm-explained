@@ -9,7 +9,12 @@
     "s3",
     "s4",
     "s5",
-    "s6"
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11"
    ]
   },
   {
@@ -252,6 +257,136 @@
     {
      "label": "Interactives",
      "text": "ask the same question five times for a common and a rare fact; a before-you-trust-it checklist.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s7": {
+   "id": "s7",
+   "title": "Extra: how image generators work",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "pictures made by removing noise step by step, guided by a prompt; why the same prompt gives different pictures; why hands, text and counting go wrong; video and sound.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a picture dissolving into static, then a new one emerging from static, large shapes first.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "step a picture out of static for three prompts and three starting seeds.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s8": {
+   "id": "s8",
+   "title": "Extra: what “thinking” models do",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "writing out working before answering; why written steps make the next guess easier; what it costs; what the app shows; what thinking cannot fix.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "one sum answered straight away and again with the working written out line by line.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "a toy model of when working-out pays off; a sorter for which questions benefit.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s9": {
+   "id": "s9",
+   "title": "Extra: where models run and what they cost",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "closed and open-weight models; running in a data centre or on your own machine; how file size follows from parameters and precision; subscriptions, per-token prices and local running costs.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a message travelling to a data centre, a model file being downloaded, and model sizes set against phones, laptops and servers.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "a will-it-fit calculator for model size, precision and memory; a sorter matching situations to setups.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s10": {
+   "id": "s10",
+   "title": "Extra: five questions people ask",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "copyright and training data; energy and water; bias; fakes; whether models understand. For each, what is established and what is still argued.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "five cards, each split into what is known and what is still argued.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "an energy calculator that puts a reply in everyday terms; a sorter for established versus argued claims.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s11": {
+   "id": "s11",
+   "title": "Extra: a short history, 1950 to today",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "rules versus learning; the two AI winters; deep learning from 2012; words as vectors, attention and the transformer; pretraining; public arrival in 2022; what changed since.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a timeline that zooms into five eras in turn.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "a filterable timeline with a note and a course link for each event; put five events in order.",
      "sub": []
     }
    ],
