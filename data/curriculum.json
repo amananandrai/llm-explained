@@ -1,6 +1,18 @@
 {
  "parts": [
   {
+   "n": 0,
+   "title": "Start here: no maths, no code",
+   "modules": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ]
+  },
+  {
    "n": 1,
    "title": "Foundations: how text becomes numbers",
    "modules": [
@@ -92,6 +104,162 @@
   }
  ],
  "modules": {
+  "s1": {
+   "id": "s1",
+   "title": "What a language model does: it guesses the next word",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "a language model as a next-word guesser; scores for every possible next word; choosing one and repeating; why a chatbot's answer is a continuation of your question; where the guesses come from.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a sentence with a blank, bars for the candidate words, one word chosen and appended, then the loop repeating until a sentence is written.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "\"be the model\": grow a sentence by picking from the top next words of a tiny model built in the browser from a few dozen sentences.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s2": {
+   "id": "s2",
+   "title": "AI, machine learning, LLM, chatbot: which word means what",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "AI, machine learning, deep learning and language models as nested ideas; generative AI; the difference between a model and the app built around it; a plain-language word list.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "four nested rings drawn one at a time, then an app drawn around a model.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "sort eight everyday systems into the innermost ring each belongs to.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s3": {
+   "id": "s3",
+   "title": "What is inside: numbers, neurons and training",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "a neuron as a tiny calculator with dials; layers; training as nudging dials after each wrong guess; using a trained model with the dials frozen; what \"7 billion parameters\" means; why GPUs.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "one neuron computing with numbers, then layers, then a wrong guess nudging the dials, then the dials frozen for use.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "train one neuron on a dozen points by hand or with a training-step button; a size calculator that turns a parameter count into memory and reading time.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s4": {
+   "id": "s4",
+   "title": "How a chat really works",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "the hidden system prompt; the whole conversation being sent again on every turn; text arriving piece by piece; the stop signal; what happens when a conversation gets too long.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a chat window beside the single long text the model actually receives, growing turn by turn.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "type into a mock chat and watch the text the model receives grow, with a small window that overflows.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s5": {
+   "id": "s5",
+   "title": "Tokens, the context window and the knowledge cutoff",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "tokens as pieces of words and the unit of limits and prices; the context window as a desk of fixed size; the knowledge cutoff; knowledge in the model versus knowledge on the desk.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a sentence cut into tokens, a desk filling until the oldest sheet falls off, then a timeline with a cutoff date.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "a token and cost estimator for your own text; a sorter for where an answer would have to come from.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
+  "s6": {
+   "id": "s6",
+   "title": "Why it gets things wrong, and what happens to your chats",
+   "part": 0,
+   "fields": [
+    {
+     "label": "Covers",
+     "text": "hallucination as confident guessing on thin evidence; why a model has no built-in \"I do not know\"; grounding and checking; what models are good and bad at; what a chat app may keep and what the model itself learns from a conversation.",
+     "sub": []
+    },
+    {
+     "label": "Hero animation",
+     "text": "a common fact and a rare fact answered side by side, the rare one with spread-out guesses that still produce a fluent answer.",
+     "sub": []
+    },
+    {
+     "label": "Interactives",
+     "text": "ask the same question five times for a common and a rare fact; a before-you-trust-it checklist.",
+     "sub": []
+    }
+   ],
+   "maths": [],
+   "tables": [],
+   "notes": [],
+   "code": []
+  },
   "0": {
    "id": "0",
    "title": "Maths primer (optional)",

@@ -6,10 +6,11 @@ A scroll-driven, interactive course on how large language models work.
 
 ## What is here
 
-- **All 43 pages interactive:** Modules 0–41 plus the Module 0 KL sub-page. Each page follows one template: hook, scroll-driven hero animation with play/step/scrub controls and a text transcript, the Intuition / Mechanics / Maths depth switch, colour-linked KaTeX maths, widgets, "what this picture leaves out", a 3-question quiz and further reading.
+- **Part 0, “Start here” (`#ms1`–`#ms6`):** six pages with no maths and no code for readers with no technical background: what a language model does, the vocabulary, what is inside, how a chat works, tokens and the context window, and why it gets things wrong. Same template, minus the depth switch and Python cell.
+- **All 43 module pages interactive:** Modules 0–41 plus the Module 0 KL sub-page. Each page follows one template: hook, scroll-driven hero animation with play/step/scrub controls and a text transcript, the Intuition / Mechanics / Maths depth switch, colour-linked KaTeX maths, widgets, "what this picture leaves out", a 3-question quiz and further reading.
 - **Architecture atlas (`#arch`):** the transformer drawn block by block in three eras (2017 encoder–decoder, GPT-style decoder, modern open-model block), then one diagram per open-weight model (Llama, Mistral, Mixtral, Qwen, DeepSeek, Kimi K2, Gemma, Phi, gpt-oss) generated from its configuration, plus a concept-by-model matrix. Every block links to the module that teaches it. The same widgets appear in Modules 6 and 16. Model configs live in `MODELS` in `assets/arch.js`: add one entry and the diagram, spec card, diff and matrix pick it up.
 - **Architecture gallery (in the atlas):** 120 more open-weight architectures, searchable and filterable, each with a layer-by-layer strip and a block schematic drawn from its metadata. The data comes from the public snapshot of Sebastian Raschka's [LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/) ([repo](https://github.com/rasbt/llm-architecture-gallery), Apache License 2.0). Refresh it with `python3 scripts/build_gallery.py --date YYYY-MM-DD` (needs PyYAML); only descriptive fields are kept, no images or benchmark scores.
-- **Navigation:** the top bar has two destinations (Curriculum, Architectures), a Modules menu listing every module by part with the current one marked, and one forward button (Start, Resume or Next module). Each page has an “On this page” row that jumps to its sections. The home page opens with four starting points before the full curriculum.
+- **Navigation:** the top bar has two destinations (Curriculum, Architectures), a Modules menu listing every module by part with the current one marked, and one forward button (Start, Resume or Next module). Each page has an “On this page” row that jumps to its sections. The home page opens with five starting points before the full curriculum.
 - **Curriculum data:** `data/curriculum.json` holds the parts, each page's title and outline, and its reference list. `scripts/build_data.py` turns it into `assets/data.js`. If a module script fails to load, the page falls back to an outline drawn from that data.
 
 ## Run locally
@@ -31,7 +32,7 @@ bash scripts/build.sh && node tests/check_pages.js    # loads every page (needs:
 
 `check_cells.py` runs each "Run it yourself" cell outside the browser and fails if one raises, warns, or stops
 supporting the sentence printed beside it (for example, Module 8's reward-hacking numbers). `check_pages.js` loads all
-46 routes in headless Chromium at desktop and phone width, operates every control, and fails on console errors, broken
+52 routes in headless Chromium at desktop and phone width, operates every control, and fails on console errors, broken
 formulas, `NaN`/`undefined` on screen, sideways scrolling, or a chart with no name for screen readers.
 `.github/workflows/check.yml` runs both on every push and pull request.
 
@@ -50,7 +51,7 @@ assets/pycell.js        TryItCell: editable Python (Pyodide + NumPy, loaded from
                         `viz` charting module
 assets/py/cells-*.js    one runnable Python cell per module (a: Modules 0–9, b: 10–20, c: 21–41)
 assets/data.js          generated from data/ by scripts/build_data.py
-assets/m/m<id>.js       one file per interactive module, lazy-loaded on navigation
+assets/m/m<id>.js       one file per interactive module, lazy-loaded on navigation (ms1–ms6 are Part 0)
 assets/katex/           vendored KaTeX 0.16.11
 data/                   curriculum.json (parts, page outlines, reference lists) and paper-links.json
 tests/                  check_cells.py, check_pages.js and a stand-in `viz` module for running cells outside the browser

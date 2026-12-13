@@ -105,7 +105,62 @@
   // small seeded scramble used by sims
   function shuffle(arr, r) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  Object.assign(LLM.util, { diagram, traceView, table, code, barRows, checklist, shuffle });
+  /* ---------------- Part 0 ("Start here") helpers ---------------- */
+  // The one line a reader can repeat to someone else.
+  function inShort(text) { return h('div', { class: 'in-short' }, h('span', { class: 'eyebrow' }, 'In one sentence'), h('p', null, rich(text))); }
+  // Common mix-ups: rows of [what people often think, what is going on].
+  function mixups(rows) {
+    return h('div', { class: 'mixups' }, rows.map(([myth, truth]) => h('div', { class: 'mixup' },
+      h('div', { class: 'myth' }, h('span', { class: 'eyebrow' }, 'People often think'), h('p', null, rich(myth))),
+      h('div', { class: 'truth' }, h('span', { class: 'eyebrow' }, 'What is going on'), h('p', null, rich(truth))))));
+  }
+  // Sorting exercise. items: [{ text, a: index of the right bin, why }]; bins: [label]. Returns { el }.
+  function sorter(items, bins) {
+    const score = h('p', { class: 'muted', 'aria-live': 'polite', style: { fontFamily: 'var(--f-mono)', fontSize: '.85rem' } });
+    let right = 0, done = 0;
+    const show = () => { score.textContent = done ? `${right} of ${done} right so far · ${items.length - done} to go` : `${items.length} to sort. Pick the best fit for each.`; };
+    const rows = items.map((it) => {
+      const why = h('p', { class: 'why', hidden: true }, rich(it.why));
+      const btns = bins.map((b, bi) => h('button', { type: 'button', onclick: () => {
+        btns.forEach((x, xi) => { x.disabled = true; if (xi === it.a) x.classList.add('right'); });
+        if (bi !== it.a) btns[bi].classList.add('wrong'); else right++;
+        done++; why.hidden = false; show();
+      } }, b));
+      return h('div', { class: 'item' }, h('p', null, rich(it.text)), h('div', { class: 'bins' }, btns), why);
+    });
+    show();
+    return { el: h('div', { class: 'sorter' }, score, rows) };
+  }
+  // Words drawn as chips in an SVG, wrapping at maxX. items: 'text' or { t, color, dim, hot, blank }. Returns where it ended.
+  function wordChips(g, items, o = {}) {
+    const { tokColor } = LLM.util;
+    const fs = o.fs || 15, cw = fs * 0.62, hgt = fs + 12, gap = o.gap == null ? 5 : o.gap, x0 = o.x == null ? 16 : o.x, maxX = o.maxX || 544;
+    let x = x0, y = o.y == null ? 20 : o.y;
+    items.forEach((it, i) => {
+      const d = typeof it === 'string' ? { t: it } : it, w = Math.max(20, d.t.length * cw + 14);
+      if (x + w > maxX && x > x0) { x = x0; y += hgt + 6; }
+      const col = d.color || tokColor(o.colorFrom == null ? i : o.colorFrom + i);
+      g.appendChild(s('rect', { x, y, width: w, height: hgt, rx: 6, fill: d.blank ? 'var(--surface)' : mix(col, d.dim ? 10 : 24), stroke: d.hot ? 'var(--ink)' : col, 'stroke-width': d.hot ? 2.4 : 1.2, 'stroke-dasharray': d.blank ? '4 3' : null, style: d.dim ? 'opacity:.6' : null }));
+      g.appendChild(s('text', { x: x + w / 2, y: y + hgt / 2 + fs * 0.34, 'text-anchor': 'middle', 'font-size': fs, text: d.t, style: d.dim ? 'opacity:.65' : null }));
+      x += w + gap;
+    });
+    return { x, y, h: hgt };
+  }
+  // Horizontal score bars inside a hero SVG. items: [{ label, p, hot, color }]; t in 0..1 grows the bars.
+  function scoreBars(g, items, o = {}) {
+    const x = o.x == null ? 16 : o.x, y = o.y || 0, lw = o.labelW || 96, bw = o.barW || 300, rh = o.rowH || 30, fs = o.fs || 14, t = o.t == null ? 1 : o.t;
+    const max = o.max || Math.max(...items.map((d) => d.p), 1e-9);
+    items.forEach((d, i) => {
+      const yy = y + i * rh, col = d.color || 'var(--q)';
+      g.appendChild(s('text', { x: x + lw - 8, y: yy + rh * 0.66, 'text-anchor': 'end', 'font-size': fs, text: d.label, style: d.hot ? 'font-weight:700' : null }));
+      g.appendChild(s('rect', { x: x + lw, y: yy + 5, width: bw, height: rh - 10, rx: 4, fill: 'var(--sunk)' }));
+      g.appendChild(s('rect', { x: x + lw, y: yy + 5, width: Math.max(0, (d.p / max) * bw * t), height: rh - 10, rx: 4, fill: col, stroke: d.hot ? 'var(--ink)' : null, 'stroke-width': d.hot ? 2.2 : null }));
+      g.appendChild(s('text', { x: x + lw + bw + 8, y: yy + rh * 0.66, 'font-size': fs - 1, class: 'tabular', text: Math.round(d.p * 100 * t) + '%' }));
+    });
+    return y + items.length * rh;
+  }
+
+  Object.assign(LLM.util, { diagram, traceView, table, code, barRows, checklist, shuffle, inShort, mixups, sorter, wordChips, scoreBars });
 
   const css = h('style', null, `
   .trace { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .93rem; }
@@ -115,6 +170,39 @@
   .dg-flow { stroke-dasharray: 6 5; animation: dgflow 1s linear 3; }
   @keyframes dgflow { to { stroke-dashoffset: -22; } }
   @media (max-width: 520px) { .trace-row { grid-template-columns: 1fr; gap: 2px; } }
+  /* Part 0 ("Start here") */
+  .in-short { border-left: 4px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; padding: 14px 18px; display: grid; gap: 6px; }
+  .in-short p { font-family: var(--f-display); font-size: 1.18rem; line-height: 1.35; font-weight: 600; }
+  .mixups { display: grid; gap: 12px; }
+  .mixup { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .mixup > div { padding: 12px 16px; display: grid; gap: 4px; align-content: start; }
+  .mixup .myth { background: var(--sunk); color: var(--muted); }
+  @media (max-width: 620px) { .mixup { grid-template-columns: 1fr; } }
+  .sorter { display: grid; gap: 10px; }
+  .sorter .item { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; background: var(--paper); }
+  .sorter .bins { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sorter .bins button { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+  .sorter .bins button:hover:not(:disabled) { border-color: var(--muted); }
+  .sorter .bins button:disabled { cursor: default; }
+  .sorter .bins button.right { border-color: var(--pass); background: color-mix(in srgb, var(--pass) 16%, var(--surface)); font-weight: 600; }
+  .sorter .bins button.wrong { border-color: var(--fail); background: color-mix(in srgb, var(--fail) 12%, var(--surface)); text-decoration: line-through; }
+  .sorter .why { font-size: .92rem; color: var(--muted); }
+  .chatmock { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .chatmock { grid-template-columns: 1fr; } }
+  .chatmock .pane { border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .bub { max-width: 88%; padding: 7px 11px; border-radius: 12px; font-size: .93rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .bub.user { justify-self: end; background: color-mix(in srgb, var(--q) 16%, var(--surface)); }
+  .bub.bot { justify-self: start; background: var(--surface); border: 1px solid var(--rule); }
+  .sent { font-family: var(--f-mono); font-size: .8rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  .sent .role { color: var(--muted); }
+  .sent .gone { opacity: .45; text-decoration: line-through; }
+  .chat-in { display: flex; gap: 6px; }
+  .chat-in input { flex: 1; min-width: 0; }
+  .cands { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cands button { border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; font-family: var(--f-mono); font-size: .88rem; display: inline-flex; gap: 8px; align-items: baseline; }
+  .cands button:hover { border-color: var(--ink); }
+  .cands button small { color: var(--muted); font-size: .76rem; }
+  .asked { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; }
   `);
   document.head.appendChild(css);
 })();
