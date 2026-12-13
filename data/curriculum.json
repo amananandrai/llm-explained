@@ -1621,12 +1621,12 @@
    "fields": [
     {
      "label": "Covers",
-     "text": "the problem it solves (every app × every tool integration becomes apps + tools); roles: host, client and server; server primitives (tools, resources, prompts) and client primitives (sampling, roots, elicitation); JSON-RPC messages and the session lifecycle (initialise, negotiate capabilities, tools/list, tools/call, notifications); transports (local stdio and streamable HTTP); authorisation for remote servers; writing a small server; security (tool poisoning, prompt injection through tool results, over-broad scopes, untrusted servers); how MCP (agent ↔ tool) differs from plain function calling and from A2A (agent ↔ agent, Module 35).",
+     "text": "the problem it solves (every app × every tool integration becomes apps + tools); roles: host, client and server; server primitives (tools, resources, prompts) and client primitives (elicitation; sampling and roots, now deprecated); JSON-RPC messages and the stateless request model (a protocol version and capabilities on every request, server/discover, tools/list, tools/call); transports (local stdio and streamable HTTP); authorisation for remote servers; writing a small server; security (tool poisoning, prompt injection through tool results, over-broad scopes, untrusted servers); how MCP (agent ↔ tool) differs from plain function calling and from A2A (agent ↔ agent, Module 35).",
      "sub": []
     },
     {
      "label": "Hero animation",
-     "text": "a host app with client ports on the left and servers as plug-in devices on the right; an initialise handshake, then a tools/list envelope travels out and comes back unfolding into a menu of tools; a tools/call returns a result into the model's context.",
+     "text": "a host app with client ports on the left and servers as plug-in devices on the right; a server/discover exchange, then a tools/list envelope travels out and comes back unfolding into a menu of tools; a tools/call returns a result into the model's context.",
      "sub": []
     },
     {
