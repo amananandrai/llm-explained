@@ -276,16 +276,17 @@ for p in (0.05, 0.2):
     print(f"p(finish per lap) = {p}: expected \${expected_cost(p):.2f}, P(hit cap) = {(1 - p) ** cap:.1%}")
 viz.line(ps, [expected_cost(p) for p in ps], sim, labels=["formula", "simulation"], title="expected cost ($)", xlabel="probability a lap finishes the task")` },
 
-'32': { title: 'Build and validate MCP messages', note: 'JSON-RPC requests in the MCP shape, and a minimal JSON-Schema check of tool-call arguments.', code:
+'32': { title: 'Build and validate MCP messages', note: 'JSON-RPC requests in the MCP shape (2026-07-28 revision: every request states its protocol version in _meta), and a minimal JSON-Schema check of tool-call arguments.', code:
 `import json
 
 tool = {"name": "get_forecast", "description": "Daily forecast for a city, up to 7 days ahead.",
         "inputSchema": {"type": "object", "properties": {"city": {"type": "string"}, "days": {"type": "integer", "minimum": 1, "maximum": 7}}, "required": ["city"]}}
 
+# No handshake: every request carries the protocol version and the client's capabilities.
+META = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}
+
 def request(id, method, params=None):
-    msg = {"jsonrpc": "2.0", "id": id, "method": method}
-    if params is not None: msg["params"] = params
-    return msg
+    return {"jsonrpc": "2.0", "id": id, "method": method, "params": {**(params or {}), "_meta": META}}
 
 def validate(args, schema):
     errors = [f"missing {k}" for k in schema.get("required", []) if k not in args]
