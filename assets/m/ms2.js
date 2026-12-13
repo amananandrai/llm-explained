@@ -103,7 +103,7 @@
         'When a chatbot searches the web, remembers your name or reads a PDF, the model is not doing that alone. The app fetched the page, stored the note or extracted the text, and then placed it in front of the model as more text to read.',
         'This is why the same model can behave differently in two products, and why a company can swap in a newer model without changing the app’s name. When you compare tools, ask two questions: which model is inside, and what has been built around it?',
       ] },
-      { title: 'Words you will hear', sub: 'One line each. The last column says where this site explains it properly.', body: [table(['Word', 'Plain meaning', 'More'], WORDS)] },
+      { title: 'Words you will hear', sub: 'One line each. The last column says where this site explains it properly.', body: [table(['Word', 'Plain meaning', 'More'], WORDS), 'The <a href="#glossary">glossary</a> has many more. On every page, a word with a dotted underline shows its meaning when you hover over it or tap it.'] },
       { title: 'Common mix-ups', body: [mixups([
         ['AI and ChatGPT are the same thing.', 'ChatGPT is one app, built on one family of language models. AI also covers map routing, fraud detection, medical imaging and much else that has nothing to do with chat.'],
         ['A bigger number of parameters always means a better model.', 'Size helps, but training data, training method and the app around the model matter as much. Newer small models often beat older large ones.'],

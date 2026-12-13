@@ -124,7 +124,7 @@
     sections: [
       { title: 'If you remember one thing', body: [inShort('The model has no memory of its own: every turn, the app sends it the whole conversation again, with hidden instructions on top.')] },
       { title: 'The hidden instructions', body: [
-        'The system prompt is ordinary text, written by whoever built the app. It usually sets a tone (“be concise”), a role (“you are a support agent for this shop”), rules (“do not give medical diagnoses”) and facts the model could not know, such as today’s date.',
+        'The system prompt is ordinary text, written by whoever built the app. It usually sets a tone (“be concise”), a role (“you answer customers’ questions for this shop”), rules (“do not give medical diagnoses”) and facts the model could not know, such as today’s date.',
         'It is a large part of why the same model feels different in two products, and why a company’s chatbot stays on the subject of that company.',
       ] },
       { title: 'Why the same question gets different answers', body: [

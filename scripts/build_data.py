@@ -1,9 +1,12 @@
-"""Build assets/data.js from data/curriculum.json and data/paper-links.json.
+"""Build assets/data.js from the files in data/.
 Run: python3 scripts/build_data.py
 
 data/curriculum.json holds the parts, each page's title and outline (what it covers, its animation,
 its widgets, tables and core maths) and each page's reference list.
 data/paper-links.json maps a reference's text to its URL, or to a list of [label, url] pairs.
+data/analogies.json gives each module an everyday comparison ("like") and where it stops working ("but").
+data/glossary.json lists terms with plain definitions; "see" is the page that explains the term, "also"
+lists other spellings and plurals, and "cs": true makes matching case-sensitive (for acronyms).
 """
 import json, re, pathlib
 
@@ -30,6 +33,10 @@ for rows in course["papers"].values():
 if missing:
     print("WARNING: no link for:", *sorted(missing), sep="\n  ")
 
-out = {"parts": course["parts"], "modules": course["modules"], "papers": course["papers"]}
+analogies = json.loads((root / "data/analogies.json").read_text(encoding="utf-8"))
+glossary = json.loads((root / "data/glossary.json").read_text(encoding="utf-8"))
+for g in glossary:
+    assert g["see"] in course["modules"] or g["see"] == "0-kl", f"glossary: {g['term']} points to unknown page {g['see']}"
+out = {"parts": course["parts"], "modules": course["modules"], "papers": course["papers"], "analogies": analogies, "glossary": glossary}
 (root / "assets/data.js").write_text("window.PLAN = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
-print(len(out["parts"]), "parts,", len(out["modules"]), "pages,", len(out["papers"]), "reference rows")
+print(len(out["parts"]), "parts,", len(out["modules"]), "pages,", len(out["papers"]), "reference rows,", len(analogies), "analogies,", len(glossary), "glossary terms")

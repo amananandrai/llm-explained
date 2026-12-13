@@ -1,0 +1,593 @@
+[
+ {
+  "term": "token",
+  "also": [
+   "tokens"
+  ],
+  "def": "A piece of a word. Text is cut into tokens before a model reads it, and limits and prices are counted in them.",
+  "see": "s5"
+ },
+ {
+  "term": "tokenizer",
+  "also": [
+   "tokenizers",
+   "tokeniser",
+   "tokenisers",
+   "tokenisation",
+   "tokenization"
+  ],
+  "def": "The tool that cuts text into tokens and gives each one a number.",
+  "see": "3"
+ },
+ {
+  "term": "embedding",
+  "also": [
+   "embeddings"
+  ],
+  "def": "A list of numbers standing for a token or a piece of text, arranged so that similar meanings get similar numbers.",
+  "see": "4"
+ },
+ {
+  "term": "vector",
+  "also": [
+   "vectors"
+  ],
+  "def": "An ordered list of numbers. Models hold meanings, positions and everything else as vectors.",
+  "see": "0"
+ },
+ {
+  "term": "dimension",
+  "also": [
+   "dimensions"
+  ],
+  "def": "One of the numbers in a vector. A 768-dimensional embedding is a list of 768 numbers.",
+  "see": "0"
+ },
+ {
+  "term": "tensor",
+  "also": [
+   "tensors"
+  ],
+  "def": "A block of numbers with any number of axes: a vector has one, a matrix has two.",
+  "see": "0"
+ },
+ {
+  "term": "dot product",
+  "also": [
+   "dot products"
+  ],
+  "def": "One number saying how far two vectors point the same way: multiply them entry by entry and add up.",
+  "see": "0"
+ },
+ {
+  "term": "cosine similarity",
+  "also": [],
+  "def": "A score from −1 to 1 for how closely two vectors point in the same direction, ignoring their lengths.",
+  "see": "0"
+ },
+ {
+  "term": "matrix",
+  "also": [
+   "matrices"
+  ],
+  "def": "A grid of numbers. Multiplying a vector by a matrix turns it into a new vector.",
+  "see": "0"
+ },
+ {
+  "term": "softmax",
+  "also": [],
+  "def": "A step that turns a list of scores into probabilities adding up to 1, with bigger scores getting bigger shares.",
+  "see": "0"
+ },
+ {
+  "term": "probability distribution",
+  "also": [
+   "probability distributions"
+  ],
+  "def": "A probability for every option, all adding up to 1.",
+  "see": "0"
+ },
+ {
+  "term": "cross-entropy",
+  "also": [
+   "cross entropy"
+  ],
+  "def": "The usual loss for next-token guessing. It is large when the model gave the correct token a low probability.",
+  "see": "0"
+ },
+ {
+  "term": "KL divergence",
+  "also": [],
+  "def": "A measure of how different one probability distribution is from another.",
+  "see": "0-kl",
+  "cs": true
+ },
+ {
+  "term": "logit",
+  "also": [
+   "logits"
+  ],
+  "def": "A raw score the model gives to each possible next token, before the scores are turned into probabilities.",
+  "see": "7"
+ },
+ {
+  "term": "loss",
+  "also": [],
+  "def": "A number saying how wrong the model’s guess was. Training tries to make it smaller.",
+  "see": "1"
+ },
+ {
+  "term": "gradient",
+  "also": [
+   "gradients"
+  ],
+  "def": "For each parameter, which way and how much to change it to reduce the loss.",
+  "see": "1"
+ },
+ {
+  "term": "backpropagation",
+  "also": [
+   "backprop"
+  ],
+  "def": "The method for working out every parameter’s gradient by passing the error backwards through the layers.",
+  "see": "1"
+ },
+ {
+  "term": "learning rate",
+  "also": [],
+  "def": "How big a step each training update takes.",
+  "see": "1"
+ },
+ {
+  "term": "epoch",
+  "also": [
+   "epochs"
+  ],
+  "def": "One full pass through the training data.",
+  "see": "1"
+ },
+ {
+  "term": "parameter",
+  "also": [
+   "parameters"
+  ],
+  "def": "One of the numbers inside a model that training adjusts. Sizes such as “7B” count them.",
+  "see": "s3"
+ },
+ {
+  "term": "neuron",
+  "also": [
+   "neurons"
+  ],
+  "def": "The smallest unit of a neural network: it multiplies its inputs by weights, adds them up and passes the result on.",
+  "see": "s3"
+ },
+ {
+  "term": "neural network",
+  "also": [
+   "neural networks"
+  ],
+  "def": "A model built from layers of simple units whose connecting numbers are learned from examples.",
+  "see": "s3"
+ },
+ {
+  "term": "GPU",
+  "also": [
+   "GPUs"
+  ],
+  "def": "A chip that does huge numbers of small calculations at once. Training and running large models depends on them.",
+  "see": "s3",
+  "cs": true
+ },
+ {
+  "term": "inference",
+  "also": [],
+  "def": "Running a trained model to get output. Nothing is learned during inference.",
+  "see": "s3"
+ },
+ {
+  "term": "RNN",
+  "also": [
+   "RNNs",
+   "recurrent neural network",
+   "recurrent neural networks"
+  ],
+  "def": "An older design that reads text one token at a time, carrying a single running summary forward.",
+  "see": "2",
+  "cs": true
+ },
+ {
+  "term": "positional encoding",
+  "also": [
+   "positional encodings",
+   "position embedding",
+   "position embeddings"
+  ],
+  "def": "Extra information added to each token so the model knows where in the sequence it sits.",
+  "see": "4"
+ },
+ {
+  "term": "RoPE",
+  "also": [],
+  "def": "A common way to encode position: query and key vectors are rotated by an angle that depends on where the token is.",
+  "see": "4",
+  "cs": true
+ },
+ {
+  "term": "attention",
+  "also": [],
+  "def": "The step that lets each token gather information from other tokens, taking most from the ones most relevant to it.",
+  "see": "5"
+ },
+ {
+  "term": "attention head",
+  "also": [
+   "attention heads"
+  ],
+  "def": "One of several attention steps that run side by side in a layer, each looking for a different kind of relationship.",
+  "see": "5"
+ },
+ {
+  "term": "causal mask",
+  "also": [],
+  "def": "The rule that stops a token from looking at the tokens that come after it.",
+  "see": "5"
+ },
+ {
+  "term": "transformer",
+  "also": [
+   "transformers"
+  ],
+  "def": "The network design behind today’s language models: a stack of layers, each applying attention and then a small feed-forward network.",
+  "see": "5"
+ },
+ {
+  "term": "residual stream",
+  "also": [
+   "residual connection",
+   "residual connections"
+  ],
+  "def": "The running total that every layer reads from and adds its output to, so information from early layers survives to the end.",
+  "see": "5"
+ },
+ {
+  "term": "feed-forward network",
+  "also": [
+   "feed-forward networks",
+   "MLP"
+  ],
+  "def": "The part of each layer that processes every token on its own, after attention has mixed information between tokens.",
+  "see": "5"
+ },
+ {
+  "term": "encoder",
+  "also": [
+   "encoders"
+  ],
+  "def": "A transformer in which every token can look at every other token: good for understanding text, not for writing it.",
+  "see": "6"
+ },
+ {
+  "term": "decoder",
+  "also": [
+   "decoders",
+   "decoder-only"
+  ],
+  "def": "A transformer in which each token can look only at earlier tokens, so it can write text one token at a time.",
+  "see": "6"
+ },
+ {
+  "term": "pretraining",
+  "also": [
+   "pre-training",
+   "pretrained",
+   "pre-trained"
+  ],
+  "def": "The first and largest stage of training: guessing the next token over a huge amount of text.",
+  "see": "7"
+ },
+ {
+  "term": "sampling",
+  "also": [],
+  "def": "Choosing the next token at random according to the model’s probabilities, instead of always taking the top one.",
+  "see": "7"
+ },
+ {
+  "term": "temperature",
+  "also": [],
+  "def": "A setting for how adventurous the word choices are: low takes the likeliest token nearly every time, high lets unlikely ones through.",
+  "see": "7"
+ },
+ {
+  "term": "top-p",
+  "also": [
+   "nucleus sampling"
+  ],
+  "def": "A sampling rule that considers only the most likely tokens whose probabilities add up to p.",
+  "see": "7"
+ },
+ {
+  "term": "FLOPs",
+  "also": [
+   "FLOP"
+  ],
+  "def": "Floating-point operations: a count of the arithmetic a computation needs.",
+  "see": "7",
+  "cs": true
+ },
+ {
+  "term": "context window",
+  "also": [
+   "context windows",
+   "context length"
+  ],
+  "def": "The most text, counted in tokens, that a model can take in at once.",
+  "see": "s5"
+ },
+ {
+  "term": "prompt",
+  "also": [
+   "prompts"
+  ],
+  "def": "The text given to a model: your message plus whatever the app adds around it.",
+  "see": "s4"
+ },
+ {
+  "term": "system prompt",
+  "also": [
+   "system prompts"
+  ],
+  "def": "Instructions the app places before the conversation, which the user normally does not see.",
+  "see": "s4"
+ },
+ {
+  "term": "chat template",
+  "also": [
+   "chat templates"
+  ],
+  "def": "The fixed format that marks who said what when a conversation is turned into one piece of text for the model.",
+  "see": "8"
+ },
+ {
+  "term": "SFT",
+  "also": [
+   "supervised fine-tuning"
+  ],
+  "def": "Fine-tuning on example conversations that show the answers you want.",
+  "see": "8",
+  "cs": true
+ },
+ {
+  "term": "RLHF",
+  "also": [],
+  "def": "Reinforcement learning from human feedback: tuning a model toward the answers people rated as better.",
+  "see": "8",
+  "cs": true
+ },
+ {
+  "term": "reward model",
+  "also": [
+   "reward models"
+  ],
+  "def": "A model trained to score answers the way human raters would.",
+  "see": "8"
+ },
+ {
+  "term": "few-shot",
+  "also": [],
+  "def": "Giving the model a few worked examples in the prompt before the real question.",
+  "see": "9"
+ },
+ {
+  "term": "chain-of-thought",
+  "also": [
+   "chain of thought"
+  ],
+  "def": "Asking the model to write out its steps before giving the final answer.",
+  "see": "9"
+ },
+ {
+  "term": "KV cache",
+  "also": [
+   "KV caches"
+  ],
+  "def": "Saved intermediate results from earlier tokens, kept so the model does not recompute them for every new token.",
+  "see": "11",
+  "cs": true
+ },
+ {
+  "term": "mixture of experts",
+  "also": [
+   "MoE"
+  ],
+  "def": "A design in which each token is processed by only a few of many specialist sub-networks.",
+  "see": "12"
+ },
+ {
+  "term": "distillation",
+  "also": [],
+  "def": "Training a small model to imitate a large one.",
+  "see": "14"
+ },
+ {
+  "term": "quantisation",
+  "also": [
+   "quantization",
+   "quantised",
+   "quantized"
+  ],
+  "def": "Storing a model’s numbers with fewer bits, which shrinks it at a small cost in accuracy.",
+  "see": "15"
+ },
+ {
+  "term": "open-weight",
+  "also": [
+   "open-weights",
+   "open weights"
+  ],
+  "def": "Describes a model whose trained numbers can be downloaded and run by anyone.",
+  "see": "16"
+ },
+ {
+  "term": "fine-tuning",
+  "also": [
+   "fine-tune",
+   "fine-tuned",
+   "finetuning"
+  ],
+  "def": "Further training of an already-trained model on a smaller, specific set of examples.",
+  "see": "20"
+ },
+ {
+  "term": "LoRA",
+  "also": [],
+  "def": "A cheap way to fine-tune: the original model is left untouched and a small add-on is trained instead.",
+  "see": "20",
+  "cs": true
+ },
+ {
+  "term": "vector database",
+  "also": [
+   "vector databases",
+   "vector store",
+   "vector stores"
+  ],
+  "def": "A store of embeddings that can quickly find the ones closest to a query.",
+  "see": "22"
+ },
+ {
+  "term": "nearest-neighbour search",
+  "also": [
+   "nearest neighbour search",
+   "nearest-neighbour",
+   "nearest neighbours"
+  ],
+  "def": "Finding the stored vectors closest to a query vector.",
+  "see": "22"
+ },
+ {
+  "term": "HNSW",
+  "also": [],
+  "def": "A layered graph index that finds near neighbours fast by starting with long jumps and finishing with short ones.",
+  "see": "22",
+  "cs": true
+ },
+ {
+  "term": "chunk",
+  "also": [
+   "chunks",
+   "chunking"
+  ],
+  "def": "A piece of a document, cut to a size that can be embedded and retrieved on its own.",
+  "see": "23"
+ },
+ {
+  "term": "re-ranking",
+  "also": [
+   "reranking",
+   "re-ranker",
+   "reranker",
+   "re-rank"
+  ],
+  "def": "A second, more careful pass that reorders retrieved passages by how well each answers the question.",
+  "see": "24"
+ },
+ {
+  "term": "RAG",
+  "also": [
+   "retrieval-augmented generation"
+  ],
+  "def": "Looking up relevant documents first and giving them to the model along with the question.",
+  "see": "25",
+  "cs": true
+ },
+ {
+  "term": "knowledge graph",
+  "also": [
+   "knowledge graphs"
+  ],
+  "def": "Facts stored as a network of things and the named relationships between them.",
+  "see": "26"
+ },
+ {
+  "term": "agent",
+  "also": [
+   "agents"
+  ],
+  "def": "A model that works in a loop: it decides on an action, uses a tool, reads the result and repeats until the task is done.",
+  "see": "27"
+ },
+ {
+  "term": "tool call",
+  "also": [
+   "tool calls",
+   "tool use",
+   "function calling"
+  ],
+  "def": "A structured request from the model asking the app to run something, such as a search or a calculation, and return the result.",
+  "see": "27"
+ },
+ {
+  "term": "context rot",
+  "also": [],
+  "def": "The drop in accuracy as the context window fills with more, and less relevant, text.",
+  "see": "28"
+ },
+ {
+  "term": "harness",
+  "also": [
+   "harnesses"
+  ],
+  "def": "The software around a model that runs its loop: it supplies tools, manages context, enforces permissions and records what happened.",
+  "see": "30"
+ },
+ {
+  "term": "MCP",
+  "also": [
+   "Model Context Protocol"
+  ],
+  "def": "A standard way for AI apps to connect to tools and data sources.",
+  "see": "32",
+  "cs": true
+ },
+ {
+  "term": "subagent",
+  "also": [
+   "subagents"
+  ],
+  "def": "A helper agent started by another agent with its own fresh context, which hands back a summary.",
+  "see": "34"
+ },
+ {
+  "term": "benchmark",
+  "also": [
+   "benchmarks"
+  ],
+  "def": "A fixed set of test questions used to compare models.",
+  "see": "37"
+ },
+ {
+  "term": "throughput",
+  "also": [],
+  "def": "How much work a system gets through per second, for example tokens generated per second across all users.",
+  "see": "38"
+ },
+ {
+  "term": "time to first token",
+  "also": [
+   "TTFT"
+  ],
+  "def": "How long after a request is sent the first piece of the answer appears.",
+  "see": "38"
+ },
+ {
+  "term": "hallucination",
+  "also": [
+   "hallucinations",
+   "hallucinate",
+   "hallucinates"
+  ],
+  "def": "A fluent answer that is wrong or made up.",
+  "see": "s6"
+ }
+]
