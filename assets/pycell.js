@@ -34,7 +34,7 @@ def heatmap(m, rows=None, cols=None, title="", numbers=True):
       pb.draw(o.labels.map((l, i) => ({ label: l, p: Math.abs(o.values[i]) / max, color: o.values[i] < 0 ? 'var(--k)' : tokColor(i) })), { scaleMax: 1, caption: o.title || ' ' });
       // show actual values instead of percentages
       [...pb.el.querySelectorAll('text')].filter((t) => /%$/.test(t.textContent)).forEach((t, i) => (t.textContent = +o.values[i].toPrecision(4)));
-      put(pb.el);
+      put(pb.el, o.title);
     },
     line(js) {
       const o = JSON.parse(js); const ch = lineChart({ w: 560, h: 230 });
@@ -44,7 +44,7 @@ def heatmap(m, rows=None, cols=None, title="", numbers=True):
       if (o.title) wrap.appendChild(h('div', { class: 'eyebrow' }, o.title));
       wrap.appendChild(ch.el);
       if (o.labels.length) wrap.appendChild(h('div', { class: 'readout' }, o.labels.map((l, i) => h('span', null, h('b', { style: { color: SERIES[i % SERIES.length] } }, '━ '), l))));
-      put(wrap);
+      put(wrap, o.title);
     },
     heat(js) {
       const o = JSON.parse(js); const R = o.m.length, C = o.m[0].length;
@@ -54,10 +54,15 @@ def heatmap(m, rows=None, cols=None, title="", numbers=True):
       o.rows.forEach((r, i) => g.appendChild(s('text', { x: ox - 6, y: oy + i * cell + cell / 2 + 3, 'text-anchor': 'end', 'font-size': 10, text: r })));
       o.cols.forEach((c, j) => g.appendChild(s('text', { x: ox + j * cell + cell / 2, y: oy - 6, 'text-anchor': 'middle', 'font-size': 10, text: c })));
       if (o.title) g.appendChild(s('text', { x: 8, y: 12, class: 'lbl', text: o.title }));
-      put(g);
+      put(g, o.title);
     },
   };
-  function put(el) { if (target) target.appendChild(h('div', { class: 'py-fig' }, el)); }
+  function put(el, title) {
+    if (!target) return;
+    const pic = el.matches('svg') ? el : el.querySelector('svg');
+    if (pic && !pic.getAttribute('aria-label')) pic.setAttribute('aria-label', 'Chart from the Python cell' + (title ? ': ' + title : ''));
+    target.appendChild(h('div', { class: 'py-fig' }, el));
+  }
 
   function loadScript(src) { return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error('blocked')); document.head.appendChild(sc); }); }
   function getPy(status) {
