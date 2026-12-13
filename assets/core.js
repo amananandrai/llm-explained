@@ -400,7 +400,7 @@
   /* full module page from a definition */
   function modulePage(id, def) {
     const root = h('article', { class: 'wrap' });
-    const lab = isStart(id) ? `Start here · ${id.slice(1)} of ${LLM.START.length}` : id === '0-kl' ? 'Module 0 · sub-page' : 'Module ' + id;
+    const lab = isStart(id) ? (+id.slice(1) <= 6 ? `Start here · ${id.slice(1)} of 6` : `Start here · extra ${+id.slice(1) - 6} of ${LLM.START.length - 6}`) : id === '0-kl' ? 'Module 0 · sub-page' : 'Module ' + id;
     root.appendChild(h('header', { class: 'mod-head' }, crumbs(id), h('div', { class: 'eyebrow' }, lab, LLM.EMERGING.includes(id) ? '  ·  emerging' : ''), h('h1', null, title(id)), h('p', { class: 'hook' }, def.hook),
       def.plain ? null : h('div', { class: 'mod-tools' }, depthSwitch(),
         window.PY_CELLS && window.PY_CELLS[id] ? h('button', { type: 'button', class: 'btn run-jump', onclick: () => { const el = document.getElementById('run-python'); if (el) { el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); const ta = el.querySelector('textarea'); if (ta) setTimeout(() => ta.focus({ preventScroll: true }), 500); } } }, '▶ Run the Python') : null,
@@ -504,7 +504,7 @@
     return h('figure', { class: 'hero-viz', style: { margin: 0 } }, g, h('figcaption', null, 'Hover a row: each token’s attention over the tokens before it. Module 5 builds this matrix from real numbers, one cell at a time.'));
   }
   const WAYS = [
-    ['#ms1', 'No technical background', 'Start here', 'Six short pages with no maths and no code: what a language model does, what is inside it, how a chat works and why it gets things wrong.', 'Part 0'],
+    ['#ms1', 'No technical background', 'Start here', 'Six short pages with no maths and no code: what a language model does, what is inside it, how a chat works and why it gets things wrong. Five optional extras follow.', 'Part 0'],
     ['#m0', 'Know some Python', 'Start from the foundations', 'Vectors, training, tokens and embeddings, with a little school maths.', 'Modules 0–4'],
     ['#m5', 'Know some ML', 'Go straight to the transformer', 'Attention, the block, the three shapes and how a GPT generates text.', 'Modules 5–9'],
     ['#arch', 'Want the big picture', 'See real models as diagrams', 'The transformer block by block, then DeepSeek, Qwen, Mistral, Llama and others drawn from their configs.', 'Architecture atlas'],
