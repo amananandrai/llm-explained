@@ -10,6 +10,7 @@ A scroll-driven, interactive course on how large language models work.
 - **All 43 module pages interactive:** Modules 0–41 plus the Module 0 KL sub-page. Each page follows one template: hook, scroll-driven hero animation with play/step/scrub controls and a text transcript, the Intuition / Mechanics / Maths depth switch, colour-linked KaTeX maths, widgets, "what this picture leaves out", a 3-question quiz and further reading.
 - **Architecture atlas (`#arch`):** the transformer drawn block by block in three eras (2017 encoder–decoder, GPT-style decoder, modern open-model block), then one diagram per open-weight model (Llama, Mistral, Mixtral, Qwen, DeepSeek, Kimi K2, Gemma, Phi, gpt-oss) generated from its configuration, plus a concept-by-model matrix. Every block links to the module that teaches it. The same widgets appear in Modules 6 and 16. Model configs live in `MODELS` in `assets/arch.js`: add one entry and the diagram, spec card, diff and matrix pick it up.
 - **Architecture gallery (in the atlas):** 120 more open-weight architectures, searchable and filterable, each with a layer-by-layer strip and a block schematic drawn from its metadata. The data comes from the public snapshot of Sebastian Raschka's [LLM Architecture Gallery](https://sebastianraschka.com/llm-architecture-gallery/) ([repo](https://github.com/rasbt/llm-architecture-gallery), Apache License 2.0). Refresh it with `python3 scripts/build_gallery.py --date YYYY-MM-DD` (needs PyYAML); only descriptive fields are kept, no images or benchmark scores.
+- **Everyday analogies and a glossary:** each module opens with an “In everyday terms” comparison and where it stops working (`data/analogies.json`). The first time a glossary term appears on a page it gets a dotted underline; hover, focus or tap shows a one-line meaning and a link to the page that explains it. All terms are listed at `#glossary` (`data/glossary.json`).
 - **Navigation:** the top bar has two destinations (Curriculum, Architectures), a Modules menu listing every module by part with the current one marked, and one forward button (Start, Resume or Next module). Each page has an “On this page” row that jumps to its sections. The home page opens with five starting points before the full curriculum.
 - **Curriculum data:** `data/curriculum.json` holds the parts, each page's title and outline, and its reference list. `scripts/build_data.py` turns it into `assets/data.js`. If a module script fails to load, the page falls back to an outline drawn from that data.
 
@@ -53,7 +54,7 @@ assets/py/cells-*.js    one runnable Python cell per module (a: Modules 0–9, b
 assets/data.js          generated from data/ by scripts/build_data.py
 assets/m/m<id>.js       one file per interactive module, lazy-loaded on navigation (ms1–ms6 are Part 0)
 assets/katex/           vendored KaTeX 0.16.11
-data/                   curriculum.json (parts, page outlines, reference lists) and paper-links.json
+data/                   curriculum.json (parts, page outlines, reference lists), paper-links.json, analogies.json, glossary.json
 tests/                  check_cells.py, check_pages.js and a stand-in `viz` module for running cells outside the browser
 ```
 

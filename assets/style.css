@@ -211,6 +211,18 @@ textarea { resize: vertical; line-height: 1.5; }
 details.maths-more { margin-top: 10px; }
 details.maths-more summary { cursor: pointer; font-family: var(--f-display); }
 
+.analogy { max-width: 760px; margin-top: 18px; border: 1px solid var(--rule); border-left: 4px solid var(--t4); border-radius: 0 12px 12px 0; background: var(--surface); padding: 14px 18px; display: grid; gap: 6px; }
+.analogy .but { color: var(--muted); font-size: .95rem; }
+.analogy .but b { font-family: var(--f-display); font-weight: 600; font-size: .86rem; }
+.gl { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--muted); cursor: help; border-radius: 3px; }
+.gl:hover, .gl[aria-expanded="true"] { background: color-mix(in srgb, var(--t4) 16%, transparent); }
+.gl-pop { position: fixed; z-index: 60; width: min(320px, calc(100vw - 16px)); display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 10px 30px rgb(0 0 0 / .18); font-family: var(--f-display); font-size: .9rem; font-style: normal; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; }
+.gl-pop b { font-size: .95rem; }
+.gl-pop a { font-size: .84rem; }
+dl.gloss { display: grid; gap: 14px; max-width: 760px; margin: 0; }
+dl.gloss dt { font-family: var(--f-display); font-weight: 650; }
+dl.gloss dt .muted { font-weight: 400; font-size: .86rem; }
+dl.gloss dd { margin: 2px 0 0; }
 .leaves { border: 1.5px dashed var(--rule); border-radius: 12px; padding: 18px 20px; max-width: 760px; }
 .leaves h3 { display: flex; gap: 8px; align-items: center; }
 .leaves ul { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }

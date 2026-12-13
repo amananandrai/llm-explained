@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 
 const DIST = path.join(__dirname, '..', 'dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
-const ROUTES = ['', 'map', 'arch', ...Array.from({ length: 6 }, (_, i) => 'ms' + (i + 1)), 'm0', 'm0-kl', ...Array.from({ length: 41 }, (_, i) => 'm' + (i + 1))];
+const ROUTES = ['', 'map', 'glossary', 'arch', ...Array.from({ length: 6 }, (_, i) => 'ms' + (i + 1)), 'm0', 'm0-kl', ...Array.from({ length: 41 }, (_, i) => 'm' + (i + 1))];
 const VIEWPORTS = [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phone', width: 390, height: 844 }];
 
 function serve() {
@@ -54,7 +54,16 @@ async function inspect({ operate, phone }) {
     sideways: sideways(),
     unnamed: [...app.querySelectorAll('svg[role=img]')].filter((g) => !g.parentNode.closest('svg') && !g.getAttribute('aria-label') && !g.querySelector(':scope > title')).length,
     smallBefore: small(),
+    glossed: app.querySelectorAll('.gl').length,
   };
+  const first = [...app.querySelectorAll('.gl')].find((e) => e.offsetParent !== null);
+  if (first) {                                   // a glossary term must open a definition that stays inside the screen
+    first.scrollIntoView({ block: 'center', behavior: 'instant' }); await sleep(40); first.click(); await sleep(60);
+    const pop = document.querySelector('.gl-pop'), r = pop && pop.getBoundingClientRect();
+    out.glossaryPop = !pop ? 'did not open' : r.left < 0 || r.right > innerWidth + 1 || r.top < 0 || r.bottom > innerHeight + 1 ? 'opens partly off screen' : sideways() > 2 ? 'makes the page scroll sideways' : 'ok';
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    if (document.querySelector('.gl-pop')) out.glossaryPop = 'did not close on Escape';
+  }
   if (phone) {
     const toggles = [...app.querySelectorAll('.zoom-btn')].filter((b) => b.offsetParent !== null);
     out.toggles = toggles.length;
@@ -72,7 +81,7 @@ async function inspect({ operate, phone }) {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
-  const problems = [], stats = { pages: 0, toggles: 0, smallBefore: 0, smallAfter: 0 };
+  const problems = [], stats = { pages: 0, toggles: 0, smallBefore: 0, smallAfter: 0, glossed: 0 };
   for (const vp of VIEWPORTS) {
     const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
     await ctx.route('**/*', (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
@@ -94,6 +103,8 @@ async function inspect({ operate, phone }) {
       if (o.katex) bad.push(o.katex + ' KaTeX error(s)');
       if (o.sideways > 2) bad.push(`page scrolls sideways by ${o.sideways}px`);
       if (o.unnamed) bad.push(o.unnamed + ' chart(s) with no accessible name');
+      if (o.glossaryPop && o.glossaryPop !== 'ok') bad.push('glossary definition ' + o.glossaryPop);
+      stats.glossed += o.glossed;
       if (vp.name === 'phone') {
         stats.toggles += o.toggles; stats.smallBefore += o.smallBefore; stats.smallAfter += o.smallAfter;
         if (o.sidewaysEnlarged > 2) bad.push(`page scrolls sideways by ${o.sidewaysEnlarged}px with charts enlarged`);
@@ -104,6 +115,7 @@ async function inspect({ operate, phone }) {
   }
   await browser.close(); server.close();
   console.log(`${stats.pages} page loads checked (${ROUTES.length} routes × ${VIEWPORTS.length} widths)`);
+  console.log(`glossary terms marked: ${stats.glossed / VIEWPORTS.length} across all pages`);
   console.log(`phone: ${stats.toggles} Enlarge toggles; chart labels under 8px: ${stats.smallBefore} fitted to screen, ${stats.smallAfter} enlarged`);
   if (problems.length) { console.log(`\n${problems.length} problem(s):`); problems.forEach((p) => console.log('  ' + p)); process.exit(1); }
   console.log('no problems found');

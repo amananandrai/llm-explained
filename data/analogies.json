@@ -1,0 +1,174 @@
+{
+ "0": {
+  "like": "A phrasebook before a trip. Vectors, dot products and probabilities are the few dozen words that every later page speaks.",
+  "but": "It is a reference, not an entry test. Skip it, and come back when a page uses a word you do not recognise."
+ },
+ "0-kl": {
+  "like": "Packing for the wrong weather. You pack for the forecast, the real weather turns up, and KL divergence is the price of the mismatch, counted most heavily on the days that actually happen.",
+  "but": "Unlike a distance on a map it is not symmetric: packing for sun and getting rain costs something different from packing for rain and getting sun."
+ },
+ "1": {
+  "like": "Walking downhill in thick fog. You cannot see the valley, but you can feel which way the ground slopes under your feet, so you take a small step that way and feel again.",
+  "but": "The real hillside has billions of directions, not two, and the slope is estimated from a small sample of the data at each step."
+ },
+ "2": {
+  "like": "The telephone game. An RNN passes a message down a long line of people, and by the end the beginning is garbled. Attention lets the last person ask anyone in the line directly.",
+  "but": "Asking everyone gets more expensive as the line grows. That is the price transformers pay for their better memory."
+ },
+ "3": {
+  "like": "Lego bricks. A fixed set of standard pieces from which any word can be built, with ready-made pieces for the words that turn up most.",
+  "but": "The pieces are chosen by counting what appears often, not by meaning, so the splits can look odd to a human reader."
+ },
+ "4": {
+  "like": "A map of meaning. Words are given coordinates so that related words sit near each other, and the direction from one to another means something.",
+  "but": "The map has hundreds of dimensions and no labelled axes. Nobody decided what each direction stands for; training did."
+ },
+ "5": {
+  "like": "A study group. Each word asks a question, every earlier word offers what it knows, and the word takes most of its notes from those whose answers fit the question.",
+  "but": "Nothing is literally asked: it is multiplication and addition. Several such groups, called heads, run side by side, each asking a different question."
+ },
+ "6": {
+  "like": "Three jobs done with the same tools. A reader who sees the whole page at once (encoder), a writer who can see only what is already written (decoder), and a translator who reads first and then writes (encoder–decoder).",
+  "but": "Inside they are nearly the same machine. The only real difference is which words each position is allowed to look at."
+ },
+ "7": {
+  "like": "An author who writes one word, glances back over the whole page, and writes the next. Pretraining was a very long apprenticeship spent guessing the next word of other people’s writing.",
+  "but": "The author keeps notes on what has been read (the KV cache), so the glance back is cheap rather than a full re-read."
+ },
+ "8": {
+  "like": "Finishing school after a broad education. The model already knows a great deal and is now taught how to behave in a conversation: first by example, then by feedback on which answers people preferred.",
+  "but": "The feedback comes from a learned scorer that can be fooled, so a model can learn to please the scorer instead of the person."
+ },
+ "9": {
+  "like": "Briefing a capable new colleague who knows nothing about your situation. A clear task, a couple of examples and the format you want back make the difference between useful and useless work.",
+  "but": "This colleague takes the brief very literally and forgets it the moment the conversation ends."
+ },
+ "10": {
+  "like": "Note-taking in a meeting. Every attendee can keep a full notebook (the original design), small groups can share one (GQA), or everyone can share one set of compressed shorthand (MLA).",
+  "but": "Sharing saves paper, not thinking. Each head still asks its own question; it just reads from shared notes."
+ },
+ "11": {
+  "like": "Scratch paper. Keeping your working-out saves redoing it for every new word. The tricks on this page are what to do when the scratch paper covers the desk: write smaller, share pages, or throw some away.",
+  "but": "Shrinking or discarding notes can lose a detail the model needs later, so each trick trades some accuracy for memory."
+ },
+ "12": {
+  "like": "A hospital with many specialists and a triage desk. Each patient sees only two or three of them, so the hospital can be enormous without every doctor seeing every patient.",
+  "but": "The triage desk is learned too. Left alone it sends everyone to the same few doctors, so it has to be trained to spread the load."
+ },
+ "13": {
+  "like": "Building a motorway with many crews. Give each crew its own stretch, split one heavy job between crews, or set up an assembly line. The hard part is keeping everyone in step.",
+  "but": "Crews spend time talking to each other, so doubling the crews never quite doubles the speed."
+ },
+ "14": {
+  "like": "Learning from a teacher’s marked-up answers rather than a bare answer key. Seeing how sure the teacher was, and which wrong answers were nearly right, teaches more than the final answer alone.",
+  "but": "The student is smaller, so it picks up the teacher’s everyday behaviour better than its rarest skills."
+ },
+ "15": {
+  "like": "Rounding prices to the nearest rupee. The bill is much shorter and the total barely changes. Round to the nearest hundred and it starts to matter.",
+  "but": "A few unusually large numbers can force coarse rounding on all the rest, which is why outliers get special handling."
+ },
+ "16": {
+  "like": "Cars from different makers. The same layout under the bonnet, with different choices of size, gearing and extras, so the spec sheet tells you most of what differs.",
+  "but": "A spec sheet says nothing about the training data and method, which matter at least as much as the design."
+ },
+ "17": {
+  "like": "A hundred editors each adding a note to the same file. By the hundredth note the first is buried. Attention Residuals let each editor choose which earlier notes to read closely, instead of weighing them all equally.",
+  "but": "This is a 2026 research proposal, not yet standard practice."
+ },
+ "18": {
+  "like": "Different ways of producing a page. Next-token models write it letter by letter. The alternatives here sketch whole ideas first, sharpen a blurred page all at once, or simply tick a box.",
+  "but": "Most are early research, and none has displaced next-token models."
+ },
+ "19": {
+  "like": "Translating everything into one shared language. A picture is cut into small tiles and sound into short slices, and each becomes the same kind of number-list as a word, so one model can read them in a single line.",
+  "but": "A picture costs hundreds of these “words”, so images fill the context window quickly."
+ },
+ "20": {
+  "like": "Sticky notes in a textbook. Instead of reprinting the whole book (full fine-tuning), you add small notes in the margins that change how it reads (LoRA). They are cheap to write, swap and peel off.",
+  "but": "Margin notes can only shift the book so far. A very different skill may need more than that."
+ },
+ "21": {
+  "like": "A librarian who shelves every passage by what it is about, not by its title, so a question can be walked to the shelf where its answers sit.",
+  "but": "The shelving reflects what the librarian was trained to treat as similar, which may not match your idea of relevant."
+ },
+ "22": {
+  "like": "Finding a house in an unfamiliar country. Motorways to the right region, main roads to the right town, side streets to the door, instead of checking every address in the country.",
+  "but": "It is approximate. Now and then the best match is missed: a little accuracy is traded for a great deal of speed."
+ },
+ "23": {
+  "like": "Cutting a long book into index cards. Too large, and each card covers several topics. Too small, and a card loses the sentence that explained it.",
+  "but": "There is no single right size. It depends on the documents and on the questions people ask."
+ },
+ "24": {
+  "like": "Shortlist, then interview. A fast first pass picks fifty candidates from thousands on paper. A slower, more careful pass reads each against the question and picks the best five.",
+  "but": "The interview can only choose from the shortlist. If the first pass missed the right passage, re-ranking cannot bring it back."
+ },
+ "25": {
+  "like": "An open-book exam. Instead of answering from memory, the model is handed the relevant pages first and writes its answer from them.",
+  "but": "It helps only if the right pages are found. Hand over the wrong ones and the answer is confidently built on them."
+ },
+ "26": {
+  "like": "A detective’s pin-board. Facts are joined by string, so you can follow a chain from a person to a place to an event, which a pile of loose pages cannot show.",
+  "but": "Building the board is slow and costly, and any mistake made while pinning up the facts stays on it."
+ },
+ "27": {
+  "like": "A capable intern with a phone and a to-do loop: think about the next step, use a tool, look at what came back, and repeat until the job is done.",
+  "but": "Any step can go wrong, and small error rates multiply over a long task."
+ },
+ "28": {
+  "like": "A desk. What you lay out on it decides what gets used. Pile on everything and the important page is buried; lay out only what the task needs and the work is quicker and more accurate.",
+  "but": "A person can push papers aside. A model cannot: everything on the desk competes for its attention."
+ },
+ "29": {
+  "like": "A notebook kept between meetings. The assistant cannot remember last week, but it can read its notes at the start of each meeting. What matters is what gets written down and what gets looked up.",
+  "but": "Notes go stale or are simply wrong, and the model tends to trust whatever it reads."
+ },
+ "30": {
+  "like": "The workshop around a craftsperson: the bench, the tools, the safety guards and the rules about what may be touched. The same person does far better work in a well-arranged workshop.",
+  "but": "A good workshop limits damage. It does not improve the worker’s judgment."
+ },
+ "31": {
+  "like": "A thermostat instead of a hand on the switch. You set the goal, the check and the limit, and the loop keeps running the agent until the check passes or the budget runs out.",
+  "but": "A loop with a weak check will happily run until the money is gone, or stop at something that only looks finished."
+ },
+ "32": {
+  "like": "A universal plug. One standard socket, so any tool can be connected to any AI app without a custom adapter for each pair.",
+  "but": "A standard plug says nothing about whether the thing you plug in is safe. Each server still has to be trusted."
+ },
+ "33": {
+  "like": "A shelf of recipe cards. The cook sees only the titles on the spines until a dish is ordered, then pulls out and reads just that card.",
+  "but": "If the title on the spine is vague, the right card never gets pulled."
+ },
+ "34": {
+  "like": "A lead who hands parts of a job to helpers, each starting with a clean desk, and gets a one-page summary back from each.",
+  "but": "Summaries drop detail and helpers cannot see each other’s work, so coordination mistakes creep in."
+ },
+ "35": {
+  "like": "Business cards and work orders between firms. Each agent publishes what it can do, accepts jobs in an agreed format and reports progress in agreed words, without revealing how it works inside.",
+  "but": "Agreeing on the paperwork does not make the other agent competent or trustworthy."
+ },
+ "36": {
+  "like": "Moving from laying bricks to managing the site. You write the plans, set up the inspections, run several crews at once and sign off the work.",
+  "but": "You are still responsible for what gets built. Unchecked work is your defect."
+ },
+ "37": {
+  "like": "School exams. Useful for comparing students, until the paper leaks or the teaching narrows to the test, and a two-mark gap on a short paper may be luck.",
+  "but": "These exam papers are often public on the internet, where a model may have read them during training."
+ },
+ "38": {
+  "like": "Running a restaurant rather than cooking one good meal: queues, suppliers, costs, consistency, and knowing when a dish went out wrong.",
+  "but": "This cook is slightly different every time, so quality has to be measured continuously, not once."
+ },
+ "39": {
+  "like": "Seat belts, crash tests and a mechanic’s diagnostic kit, for a machine nobody fully understands inside: limit the harm, test for failure, and try to see under the bonnet.",
+  "but": "Tests can show that a problem exists. They cannot show that none does."
+ },
+ "40": {
+  "like": "The paperwork that lets a hospital answer “who approved this treatment, and on what evidence?”: an inventory, named owners, records, and a plan for when something goes wrong.",
+  "but": "Paperwork without real checks behind it is only paperwork."
+ },
+ "41": {
+  "like": "Following one parcel through the whole postal system. Every sorting office you met separately, now seen in the order a single delivery passes through them.",
+  "but": "It is one parcel on one route. Real systems differ in which offices they use."
+ }
+}

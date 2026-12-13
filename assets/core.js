@@ -406,6 +406,8 @@
         window.PY_CELLS && window.PY_CELLS[id] ? h('button', { type: 'button', class: 'btn run-jump', onclick: () => { const el = document.getElementById('run-python'); if (el) { el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); const ta = el.querySelector('textarea'); if (ta) setTimeout(() => ta.focus({ preventScroll: true }), 500); } } }, '▶ Run the Python') : null,
         h('span', { class: 'depth-note' }, 'Intuition: pictures only · Mechanics: tensor shapes · Maths: derivations'))));
     if (def.intro) root.appendChild(h('div', { class: 'prose' }, def.intro.map((p) => h('p', null, rich(p)))));
+    const ana = (PLAN.analogies || {})[id];
+    if (ana) root.appendChild(h('aside', { class: 'analogy', 'aria-label': 'An everyday comparison' }, h('span', { class: 'eyebrow' }, 'In everyday terms'), h('p', null, rich(ana.like)), h('p', { class: 'but' }, h('b', null, 'Where the comparison stops: '), rich(ana.but))));
     if (def.hero) root.appendChild(h('section', { class: 'block', 'data-nav': 'Animation', style: { borderTop: '0' } }, h('span', { class: 'depth-tag' }, def.plain ? 'Scroll, or use the player' : 'Intuition · scroll or use the player'), scrolly(def.hero.steps, def.hero.init)));
     (def.sections || []).forEach((sec) => {
       const kids = [];
@@ -551,6 +553,78 @@
   }
   const CITE_RE = /\b([A-Z][\wÀ-ſ'’-]+(?:,? [A-Z][\wÀ-ſ'’-]+)*(?: et al\.| & [A-Z][\wÀ-ſ'’-]+)? (?:19|20)\d{2})\b|\b(Modules?) (\d{1,2})(?:(–|-| and | or |, )(\d{1,2}))?\b/g;
   const CITE_TEST = new RegExp(CITE_RE.source);
+  /* ---------- glossary ----------
+     The first time a glossary term appears in a page's running text it gets a dotted underline; hover, focus or tap
+     shows a one-line definition and a link to the page that explains it. Terms are not marked on the page that
+     explains them. */
+  const GLOSS = (() => {
+    const exact = new Map(), lower = new Map(), words = [];
+    (PLAN.glossary || []).forEach((g) => [g.term].concat(g.also || []).forEach((w) => { if (g.cs) exact.set(w, g); else lower.set(w.toLowerCase(), g); words.push(w); }));
+    const alt = words.sort((a, b) => b.length - a.length).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    return { find: (w) => exact.get(w) || lower.get(w.toLowerCase()), re: words.length ? new RegExp('(^|[^\\p{L}\\p{N}_-])(' + alt + ')(?![\\p{L}\\p{N}_-])', 'giu') : null };
+  })();
+  function glossify(root, id) {
+    if (!GLOSS.re) return;
+    const used = new Set();
+    const skip = (n) => n.parentElement && n.parentElement.closest('a, svg, code, pre, .katex, button, label, select, option, textarea, input, h1, h2, h3, h4, summary, .mod-tools, .widget, .quiz, .analogy, .reading, .crumbs, .pager, .eyebrow, .depth-tag, .onpage, .player, .gl, .gl-pop, .py-cell, script, style');
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (skip(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const text = node.textContent, frag = document.createDocumentFragment(); let last = 0, m; GLOSS.re.lastIndex = 0;
+      while ((m = GLOSS.re.exec(text))) {
+        const g = GLOSS.find(m[2]);
+        if (!g || used.has(g) || g.see === id) continue;
+        used.add(g);
+        const at = m.index + m[1].length;
+        frag.appendChild(document.createTextNode(text.slice(last, at)));
+        frag.appendChild(h('span', { class: 'gl', tabindex: '0', role: 'button', 'aria-expanded': 'false', 'data-term': g.term }, m[2]));
+        last = at + m[2].length;
+      }
+      if (last === 0) return;
+      frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag, node);
+    });
+  }
+  const pageLabel = (id) => (isStart(id) ? 'Start here ' + id.slice(1) : id === '0-kl' ? 'Module 0 · KL sub-page' : 'Module ' + id) + ' · ' + title(id);
+  let glPop = null, glFor = null, glTimer = 0;
+  function glClose() { clearTimeout(glTimer); if (glPop) glPop.remove(); if (glFor) glFor.setAttribute('aria-expanded', 'false'); glPop = glFor = null; }
+  function glPlace(scrolled) {
+    if (!glPop || !glFor) return;
+    const r = glFor.getBoundingClientRect(), w = glPop.offsetWidth, hgt = glPop.offsetHeight;
+    if (scrolled === true && (r.bottom < 0 || r.top > innerHeight)) return glClose();   // the term has scrolled out of view
+    const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const below = r.bottom + 8 + hgt <= innerHeight || r.top - 8 - hgt < 60;
+    glPop.style.left = left + 'px'; glPop.style.top = (below ? r.bottom + 8 : r.top - 8 - hgt) + 'px';
+  }
+  function glOpen(el) {
+    if (glFor === el) return;
+    glClose();
+    const g = GLOSS.find(el.getAttribute('data-term')); if (!g) return;
+    glFor = el; el.setAttribute('aria-expanded', 'true');
+    glPop = h('span', { class: 'gl-pop', role: 'note' }, h('b', null, g.term), h('span', null, g.def), h('a', { href: '#m' + g.see }, 'Explained in ' + pageLabel(g.see) + ' →'));
+    el.after(glPop); glPlace();
+  }
+  function glossaryEvents() {
+    const term = (e) => (e.target.closest ? e.target.closest('.gl') : null), inPop = (e) => e.target.closest && e.target.closest('.gl-pop');
+    document.addEventListener('click', (e) => { const t = term(e); if (t) { e.preventDefault(); if (glFor === t) glClose(); else glOpen(t); } else if (!inPop(e) || e.target.closest('a')) glClose(); });
+    document.addEventListener('keydown', (e) => { const t = term(e); if (e.key === 'Escape' && glFor) { const f = glFor; glClose(); f.focus(); } else if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (glFor === t) glClose(); else glOpen(t); } });
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      document.addEventListener('mouseover', (e) => { const t = term(e); if (t) { clearTimeout(glTimer); glTimer = setTimeout(() => glOpen(t), 140); } else if (inPop(e)) clearTimeout(glTimer); });
+      document.addEventListener('mouseout', (e) => { if (term(e) || inPop(e)) { clearTimeout(glTimer); glTimer = setTimeout(glClose, 260); } });
+    }
+    window.addEventListener('scroll', () => glPlace(true), { passive: true }); window.addEventListener('resize', () => glPlace());
+  }
+  function glossaryPage() {
+    const root = h('div', { class: 'wrap' }, h('header', { class: 'mod-head' }, h('div', { class: 'eyebrow' }, (PLAN.glossary || []).length + ' terms'), h('h1', null, 'Glossary'),
+      h('p', { class: 'hook', style: { fontStyle: 'normal' } }, 'Plain-language meanings for the words this site uses. On any page, a word with a dotted underline shows its meaning when you hover over it or tap it.')));
+    const items = (PLAN.glossary || []).slice().sort((a, b) => a.term.toLowerCase().localeCompare(b.term.toLowerCase()));
+    const letters = [...new Set(items.map((g) => g.term[0].toUpperCase()))];
+    root.appendChild(h('nav', { class: 'onpage', 'aria-label': 'Jump to a letter' }, h('span', { class: 'eyebrow' }, 'Jump to'), letters.map((L) => h('button', { type: 'button', onclick: () => { const el = document.getElementById('gl-' + L); if (el) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); } }, L))));
+    letters.forEach((L) => root.appendChild(h('section', { class: 'block', id: 'gl-' + L }, h('h2', null, L), h('dl', { class: 'gloss' }, items.filter((g) => g.term[0].toUpperCase() === L).map((g) => [
+      h('dt', null, g.term, (g.also || []).length ? h('span', { class: 'muted' }, ' · also: ' + g.also.join(', ')) : null),
+      h('dd', null, g.def + ' ', h('a', { href: '#m' + g.see }, pageLabel(g.see)))])))));
+    return root;
+  }
+
   function linkify(root, id) {
     const { per, global } = citeMaps(), local = per[(id || '').split('-')[0]] || {};
     const skip = (n) => n.parentElement && n.parentElement.closest('a, svg, code, pre, .katex, button, label, select, option, textarea, .reading, .crumbs, .pager, .eyebrow, script, style');
@@ -630,6 +704,7 @@
   function render() {
     const raw = location.hash.replace(/^#/, '');
     const el = app();
+    glClose();
     if (current && current._cleanup) current._cleanup();
     el.querySelectorAll('.scrolly').forEach((sc) => sc._cleanup && sc._cleanup());
     updateTopbar(raw);
@@ -640,17 +715,18 @@
       document.title = 'LLM Explained · ' + title(id);
       if (LLM.LIVE.includes(id)) {
         clear(el).appendChild(h('div', { class: 'wrap', style: { padding: '60px 0' } }, h('p', { class: 'muted' }, 'Loading module…')));
-        loadModule(id).then((def) => { if (location.hash.replace(/^#/, '') !== raw) return; const page = modulePage(id, def); clear(el).appendChild(page); linkify(page, id); setDepth(depth); window.scrollTo(0, 0); })
+        loadModule(id).then((def) => { if (location.hash.replace(/^#/, '') !== raw) return; const page = modulePage(id, def); clear(el).appendChild(page); linkify(page, id); glossify(page, id); setDepth(depth); window.scrollTo(0, 0); })
           .catch((err) => { console.error('Module ' + id + ' failed to load; showing its outline instead.', err); clear(el).appendChild(outlinePage(id.split('-')[0])); });
         return;
       }
       view = outlinePage(id);
     } else if (raw === 'arch' && LLM.arch) { view = LLM.arch.page(); linkify(view); document.title = 'LLM Explained · Architecture atlas'; }
     else if (raw === 'map') { view = mapPage(); document.title = 'LLM Explained · Curriculum'; }
+    else if (raw === 'glossary') { view = glossaryPage(); document.title = 'LLM Explained · Glossary'; }
     else { view = homePage(); document.title = 'LLM Explained'; }
     clear(el).appendChild(view);
     setDepth(depth);
     window.scrollTo(0, 0);
   }
-  LLM.start = () => { document.body.dataset.depth = depth; buildTopbar(); window.addEventListener('hashchange', render); render(); };
+  LLM.start = () => { document.body.dataset.depth = depth; buildTopbar(); glossaryEvents(); window.addEventListener('hashchange', render); render(); };
 })();
