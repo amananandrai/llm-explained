@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 
 const DIST = path.join(__dirname, '..', 'dist');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
-const ROUTES = ['', 'map', 'arch', 'm0', 'm0-kl', ...Array.from({ length: 41 }, (_, i) => 'm' + (i + 1))];
+const ROUTES = ['', 'map', 'arch', ...Array.from({ length: 6 }, (_, i) => 'ms' + (i + 1)), 'm0', 'm0-kl', ...Array.from({ length: 41 }, (_, i) => 'm' + (i + 1))];
 const VIEWPORTS = [{ name: 'desktop', width: 1280, height: 900 }, { name: 'phone', width: 390, height: 844 }];
 
 function serve() {
@@ -88,7 +88,7 @@ async function inspect({ operate, phone }) {
       const o = await page.evaluate(inspect, { operate: true, phone: vp.name === 'phone' });
       stats.pages++;
       const bad = [...errs];
-      if (o.outline && /^m\d/.test(r)) bad.push('fell back to the outline page');
+      if (o.outline && /^m(\d|s)/.test(r)) bad.push('fell back to the outline page');
       if (o.loading) bad.push('stuck on "Loading module"');
       if (o.badText.length) bad.push('bad text: ' + JSON.stringify(o.badText));
       if (o.katex) bad.push(o.katex + ' KaTeX error(s)');
