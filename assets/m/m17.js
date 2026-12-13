@@ -70,7 +70,7 @@
     hero: {
       steps: [
         { title: 'Equal cups', text: 'With standard residuals every layer pours an equal cup into one bucket. After four layers, the embedding is a quarter of the mix.' },
-        { title: 'Dilution', text: 'After ten layers each contribution is a tenth, and the bucket keeps growing: the hidden-state norm rises roughly with √L. Early colours fade. Related failures in deep stacks are rank collapse (tokens become alike) and entropy collapse (over-peaked attention).', maths: 'h_l=h_1+\\sum_{i<l}f_i(h_i)' },
+        { title: 'Dilution', text: 'After ten layers each contribution is a tenth, and the bucket keeps growing: the hidden state keeps getting larger, roughly with the square root of the number of layers. Early colours fade. Related failures in deep stacks are rank collapse (tokens become alike) and entropy collapse (over-peaked attention).', maths: 'h_l=h_1+\\sum_{i<l}f_i(h_i)' },
         { title: 'A spotlight over depth', text: 'AttnRes gives each layer a query. It scores every earlier layer’s output and takes a softmax-weighted mix, chosen per input. Layer 10 can read the embedding directly at 30% weight.', maths: 'h_l=\\sum_{i<l}\\alpha_{i\\to l}\\,v_i,\\quad \\alpha_{i\\to l}=\\mathrm{softmax}_i(q_l^{\\top}k_i)' },
         { title: 'Making it scale', text: 'Attending over every layer costs O(L·d) memory per token. Block AttnRes groups layers into blocks and attends over block summaries; the report finds about 8 blocks capture most of the gain, and uses cross-stage caching to work with pipeline parallelism. It was trained inside Kimi Linear (48B total, 3B active).' },
       ],
