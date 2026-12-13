@@ -84,7 +84,7 @@
         { title: 'Hard labels hide information', text: 'A labelled dataset says this image is “cat”. A trained teacher also says it looks a bit like a kitten or a tiger and nothing like a spoon.' },
         { title: 'Temperature reveals dark knowledge', text: 'At T = 1 the teacher is nearly certain. Dividing its logits by a temperature above 1 lifts the small probabilities so the student can learn from them.', maths: 'p_i^{(T)}=\\frac{e^{z_i/T}}{\\sum_j e^{z_j/T}}' },
         { title: 'Start the student', text: 'The student is smaller, so it cannot copy the teacher’s weights. It only sees inputs and the teacher’s soft outputs.' },
-        { title: 'Match the distribution', text: 'Each step lowers KL(teacher ‖ student) at the same temperature.', maths: '\\mathcal{L}=T^{2}\\,\\mathrm{KL}\\big(p_t^{(T)}\\,\\|\\,p_s^{(T)}\\big)' },
+        { title: 'Match the distribution', text: 'Each step shrinks the gap between the student’s probabilities and the teacher’s, both softened by the same temperature.', mech: 'The gap is KL(teacher ‖ student).', maths: '\\mathcal{L}=T^{2}\\,\\mathrm{KL}\\big(p_t^{(T)}\\,\\|\\,p_s^{(T)}\\big)' },
         { title: 'Converged', text: 'The student now ranks the near-misses like the teacher. On real tasks this generalises better than training on hard labels alone.' },
       ],
       init: heroInit,

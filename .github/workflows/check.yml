@@ -1,0 +1,35 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax-check JavaScript
+        run: for f in assets/*.js assets/m/*.js assets/py/*.js tests/*.js; do node --check "$f"; done
+
+      - name: Generated data matches the plan
+        run: python3 scripts/build_data.py && git diff --exit-code assets/data.js
+
+      - name: Run the Python cells
+        # NumPy 1.26.4 is the version Pyodide 0.26 gives readers in the browser
+        run: pip install numpy==1.26.4 && python3 tests/check_cells.py
+
+      - name: Load every page
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          bash scripts/build.sh
+          node tests/check_pages.js

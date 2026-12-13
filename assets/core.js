@@ -232,7 +232,17 @@
     const playBtn = h('button', { class: 'btn iconbtn', type: 'button', 'aria-label': 'Play' }, '▶');
     const back = h('button', { class: 'btn iconbtn', type: 'button', 'aria-label': 'Step back' }, '‹');
     const fwd = h('button', { class: 'btn iconbtn', type: 'button', 'aria-label': 'Step forward' }, '›');
-    const player = h('div', { class: 'player' }, back, playBtn, fwd, scrub, count);
+    const zoom = h('button', { class: 'btn iconbtn zoom-btn', type: 'button', 'aria-label': 'Enlarge the picture', 'aria-pressed': 'false' }, '⤢');
+    zoom.onclick = () => {
+      const pic = box.querySelector('svg'); if (!pic) return;
+      const on = !box.classList.contains('zoomed');
+      box.style.height = on ? box.offsetHeight + 'px' : '';          // keep the sticky panel the same height; pan inside it
+      box.classList.toggle('zoomed', on);
+      pic.style.minWidth = on ? pic.viewBox.baseVal.width + 'px' : '';
+      zoom.textContent = on ? '⤡' : '⤢';
+      zoom.setAttribute('aria-pressed', String(on)); zoom.setAttribute('aria-label', on ? 'Fit the picture to the screen' : 'Enlarge the picture');
+    };
+    const player = h('div', { class: 'player' }, back, playBtn, fwd, scrub, count, zoom);
     const transcript = h('details', { class: 'transcript' }, h('summary', null, 'Text transcript of this animation'), h('ol', null, steps.map((st) => h('li', null, st.alt || (st.title + '. ' + [].concat(st.text).join(' ').replace(/\$[^$]*\$/g, '').replace(/<[^>]+>/g, ''))))));
     const stage = h('div', { class: 'stage' }, box, player, transcript);
     const el = h('div', { class: 'scrolly' }, h('div', { class: 'steps' }, stepEls), h('div', { class: 'stage-col' }, stage));
@@ -342,6 +352,47 @@
   }
   LLM.util.onPage = onPage;
 
+  /* Charts drawn as SVG have role="img", so each needs a name for screen readers. On narrow screens a 560-unit
+     chart is shrunk until its labels are about 7px, so each also gets an Enlarge toggle that shows it at its
+     drawn size inside a sideways-scrolling box. The hero picture has its own toggle in the player. */
+  function enhanceChart(g, numbered) {
+    if (!g.parentNode || !g.parentNode.closest || g.parentNode.closest('svg') || g.getAttribute('aria-hidden') === 'true') return;   // replaced before we got here, nested, or decorative
+    if (!g.getAttribute('aria-label') && !g.querySelector(':scope > title')) {
+      const w = g.closest('.widget'), sec = g.closest('section.block');
+      const t = w ? w.querySelector(':scope > header h3') : sec ? sec.querySelector(':scope > h2') : null;
+      const what = w ? (numbered || 'Chart') : 'Diagram';
+      g.setAttribute('aria-label', t ? `${what}: ${t.textContent}` : what);
+    }
+    if (g.closest('.stage-box') || g.closest('.chart-scroll') || g.viewBox.baseVal.width < 440) return;
+    const host = g.parentNode;                                    // survives redraws, so it remembers the choice
+    const sc = h('div', { class: 'chart-scroll' });
+    const btn = h('button', { class: 'btn zoom-btn', type: 'button' });
+    const set = (on) => {
+      host._enlarged = on; sc.classList.toggle('zoomed', on); g.style.minWidth = on ? g.viewBox.baseVal.width + 'px' : '';
+      btn.textContent = on ? '⤡ Fit to screen' : '⤢ Enlarge'; btn.setAttribute('aria-pressed', String(on));
+    };
+    btn.onclick = () => set(!sc.classList.contains('zoomed'));
+    host.insertBefore(sc, g); sc.appendChild(g); host.insertBefore(btn, sc);
+    set(!!host._enlarged);
+  }
+  function enhanceCharts(root) {
+    const pics = [...root.querySelectorAll('svg')];
+    const total = new Map(), seen = new Map();
+    pics.forEach((g) => { const w = g.closest('.widget'); if (w) total.set(w, (total.get(w) || 0) + 1); });
+    pics.forEach((g) => {
+      const w = g.closest('.widget'); const k = w ? (seen.set(w, (seen.get(w) || 0) + 1), seen.get(w)) : 0;
+      enhanceChart(g, w && total.get(w) > 1 ? `Chart ${k} of ${total.get(w)}` : null);
+    });
+    // widgets that redraw by building a new chart: treat each new one the same way
+    new MutationObserver((recs) => {
+      for (const m of recs) {
+        if (m.target.namespaceURI === SVGNS) continue;            // changes inside a chart, e.g. animation frames
+        m.addedNodes.forEach((n) => { if (n.nodeType !== 1) return; if (n.namespaceURI === SVGNS) { if (n.tagName === 'svg') enhanceChart(n); } else n.querySelectorAll('svg').forEach((g) => enhanceChart(g)); });
+      }
+    }).observe(root, { childList: true, subtree: true });
+  }
+  LLM.util.enhanceCharts = enhanceCharts;
+
   /* full module page from a definition */
   function modulePage(id, def) {
     const root = h('article', { class: 'wrap' });
@@ -373,6 +424,7 @@
     root.appendChild(block('Further reading', 'Primary sources for this module, from the build plan’s reference list. Links checked November 2026.', readingList(id, def.reading)));
     root.appendChild(pager(id));
     const op = onPage(root); if (op) root.querySelector('.mod-head').appendChild(op);
+    enhanceCharts(root);
     return root;
   }
 
