@@ -85,7 +85,7 @@
       { note: 'RAG as marginalising over retrieved passages z (Lewis et al. 2020):', tex: 'P(y\\mid x)\\approx\\sum_{z\\in\\mathrm{top}\\text{-}k(x)}P_\\eta(z\\mid x)\\,P_\\theta(y\\mid x,z)' },
       { note: '<b>BM25</b> score for query terms t in document d:', tex: '\\mathrm{BM25}(q,d)=\\sum_{t\\in q}\\mathrm{IDF}(t)\\,\\frac{f(t,d)\\,(k_1+1)}{f(t,d)+k_1\\big(1-b+b\\,\\frac{|d|}{\\mathrm{avgdl}}\\big)}' },
     ],
-    leaves: ['The seven types overlap; real systems mix parts from several.', 'No measured quality, latency or cost scoreboard is shown; the plan’s pipeline builder needs a fixed question set and recorded runs.', 'Retrieved text can carry prompt injections (Module 39).'],
+    leaves: ['The seven types overlap; real systems mix parts from several.', 'No measured quality, latency or cost scoreboard is shown; that needs a fixed question set and recorded runs.', 'Retrieved text can carry prompt injections (Module 39).'],
     quiz: [
       { q: 'A user searches for error code “E402”. Which retriever is most likely to find it?', opts: ['Dense embeddings', 'BM25 keyword search', 'Graph traversal', 'A re-ranker'], a: 1, why: 'Rare exact tokens are where keyword search beats embeddings; hybrid RAG combines both.' },
       { q: 'With k = 60, a document ranked 1st by one retriever and absent from the other scores…', opts: ['1/60', '1/61', '2/61', '1'], a: 1, why: '1/(60 + 1).' },

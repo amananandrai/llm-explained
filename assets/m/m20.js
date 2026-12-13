@@ -123,7 +123,7 @@
       { note: 'LoRA update with B initialised to zero:', tex: 'h=W_0x+\\Delta W x=W_0x+\\frac{\\alpha}{r}\\,BAx,\\qquad B\\in\\mathbb{R}^{d\\times r},\\;A\\in\\mathbb{R}^{r\\times k},\\;r\\ll\\min(d,k)' },
       { note: 'Trainable parameters and memory, per adapted matrix and in total:', tex: 'd\\cdot k\\;\\to\\;r(d+k),\\qquad M_{\\text{full}}\\approx 16N,\\qquad M_{\\text{QLoRA}}\\approx 0.5N+16N_{\\text{adapter}}' },
     ],
-    leaves: ['Memory figures exclude activations, which dominate at long sequence lengths and big batches.', 'The plan’s before/after output demo needs an adapter trained for the site; it is not included.', 'Fine-tuning runs on GPUs, not in the browser; the build plan points to free cloud notebooks.'],
+    leaves: ['Memory figures exclude activations, which dominate at long sequence lengths and big batches.', 'No before-and-after output from a real adapter is shown.', 'Fine-tuning runs on GPUs, not in the browser; free cloud notebooks are the usual place to try it.'],
     quiz: [
       { q: 'LoRA with r = 8 on a 4096 × 4096 matrix trains how many parameters?', opts: ['65,536', '32,768', '16.8M', '4,096'], a: 0, why: '8 × (4096 + 4096) = 65,536, about 0.4% of 16.8M.' },
       { q: 'Why is B initialised to zero?', opts: ['To save memory', 'So BA = 0 and training starts exactly from the base model', 'Because A is random', 'It is required by QLoRA only'], a: 1, why: 'The model’s initial outputs are unchanged; the update grows from nothing.' },

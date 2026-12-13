@@ -78,7 +78,7 @@
       { title: 'When one agent is better', body: ['Tightly coupled work (one evolving codebase, a single argument) suffers when split: subagents miss each other’s decisions, and summaries drop nuance. Use subagents for independent, read-heavy or parallel subtasks with a clear brief and a clear return format. Long-running orchestrations need <b>durable execution</b>: persisted state so a crash resumes instead of restarting.'] },
     ],
     maths: [{ note: 'Tokens and wall time for n subtasks of size R, brief b, summary m, duration T:', tex: '\\text{tokens}_{\\text{multi}}=n(R+b)+nm+b,\\qquad \\max\\text{context}_{\\text{multi}}=\\max(R+b,\\;b+nm),\\qquad t_{\\text{multi}}\\approx T+t_{\\text{merge}}' }],
-    leaves: ['The cost model ignores retries, coordination messages and the orchestrator’s planning tokens.', 'Recorded traces per pattern (as the plan suggests) are not included.', 'Parallel subagents can conflict when they write to shared resources.'],
+    leaves: ['The cost model ignores retries, coordination messages and the orchestrator’s planning tokens.', 'The patterns are described, not shown as recorded traces.', 'Parallel subagents can conflict when they write to shared resources.'],
     quiz: [
       { q: 'Main reason to use a subagent for a big search?', opts: ['Fewer total tokens', 'Its noisy reading stays out of the main context', 'It is always faster', 'It needs no tools'], a: 1, why: 'Isolation; total tokens usually go up.' },
       { q: 'Which pattern decides subtasks at run time?', opts: ['Sequential pipeline', 'Orchestrator–workers', 'Router', 'Evaluator–optimiser'], a: 1, why: 'The orchestrator plans the split for each input.' },

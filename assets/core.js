@@ -583,7 +583,7 @@
       if (LLM.LIVE.includes(id)) {
         clear(el).appendChild(h('div', { class: 'wrap', style: { padding: '60px 0' } }, h('p', { class: 'muted' }, 'Loading module…')));
         loadModule(id).then((def) => { if (location.hash.replace(/^#/, '') !== raw) return; const page = modulePage(id, def); clear(el).appendChild(page); linkify(page, id); setDepth(depth); window.scrollTo(0, 0); })
-          .catch(() => { clear(el).appendChild(outlinePage(id.split('-')[0])); });
+          .catch((err) => { console.error('Module ' + id + ' failed to load; showing its outline instead.', err); clear(el).appendChild(outlinePage(id.split('-')[0])); });
         return;
       }
       view = outlinePage(id);

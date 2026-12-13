@@ -98,14 +98,14 @@
     hero: { steps: STAGES.map(([n, t]) => ({ title: n, text: t })), init: heroInit },
     sections: [
       { title: 'Open the box', body: ['Below is a real, tiny transformer block running in your browser. Add words, then inspect every intermediate tensor: the same shapes as the hero, at toy scale. It has random weights, so it predicts nonsense, but every number on screen is genuinely computed by the architecture you have learned.'], widget: inspector },
-      { title: 'Where to go next', body: ['Pick the part you want to build or understand more deeply: the attention family (Modules 5, 10), serving at scale (11, 13, 38), adapting models (14, 15, 20), retrieval (21–26), agents (27–36), or evaluation and safety (37–40). The Maths appendix collects the derivations.'] },
+      { title: 'Where to go next', body: ['Pick the part you want to build or understand more deeply: the attention family (Modules 5, 10), serving at scale (11, 13, 38), adapting models (14, 15, 20), retrieval (21–26), agents (27–36), or evaluation and safety (37–40). Each module’s Maths section has the derivations.'] },
     ],
     maths: [
       { note: 'The whole forward pass for one block, in the notation of the course:', tex: '\\begin{aligned}x_0&=E[\\text{ids}]\\\\ x\'&=x+W_O\\,\\mathrm{GQA}\\big(\\mathrm{RoPE}(\\mathrm{RMSNorm}(x)W_Q),\\ \\mathrm{RoPE}(\\mathrm{RMSNorm}(x)W_K),\\ \\mathrm{RMSNorm}(x)W_V\\big)\\\\ x\'\'&=x\'+\\sum_{i\\in\\mathrm{TopK}}g_i\\,\\mathrm{SwiGLU}_i\\big(\\mathrm{RMSNorm}(x\')\\big)\\\\ p&=\\mathrm{softmax}\\big(E\\,\\mathrm{RMSNorm}(x_L)/T\\big)\\end{aligned}' },
     ],
     leaves: ['The tiny model has one block, no MoE and random weights; it shows mechanics, not behaviour.', 'Hero numbers are representative, not a recorded run.', 'A production request also passes through safety filters, rate limiting and billing that are only sketched here.'],
     quiz: [
-      { q: 'Which step turns the final hidden vector into a probability for every token?', opts: ['RoPE', 'The unembedding (logits) and softmax', 'The KV cache', 'RRF'], a: 1, why: 'h_last × Eᵀ gives logits; softmax with temperature gives probabilities.' },
+      { q: 'Which step turns the final hidden vector into a probability for every token?', opts: ['RoPE', 'The unembedding (logits) and softmax', 'The KV cache', 'RRF'], a: 1, why: 'h_last × W_U gives logits (W_U = Eᵀ in the tiny model, which ties its embeddings); softmax with temperature gives probabilities.' },
       { q: 'During the decode loop, what avoids recomputing the whole prompt every token?', opts: ['Quantisation', 'The KV cache', 'Re-ranking', 'Memory store'], a: 1, why: 'Past keys and values are reused; only the new token is computed.' },
       { q: 'In the tiny model, 2 query heads share 1 KV head. That is…', opts: ['MHA', 'GQA (here equivalent to MQA)', 'MLA', 'MoE'], a: 1, why: 'Query heads share key/value heads; with one KV head it is the MQA extreme.' },
     ],

@@ -93,20 +93,20 @@
       { title: 'The knobs', widget: tempSlider },
       { title: 'Kinds of distillation', depth: 'mechanics', body: [
         '<b>Logit distillation</b> matches output distributions (Hinton et al. 2015). <b>Feature distillation</b> also matches hidden states, through a learned projection when sizes differ (DistilBERT, MiniLM). <b>Sequence-level distillation</b> fine-tunes the student on text the teacher generated; most open “distilled” models, including reasoning-trace distillation into small models, work this way.',
-        '<b>On-policy distillation</b> samples from the student and has the teacher score those samples. That minimises reverse KL, which is mode-seeking: the student commits to answers the teacher likes instead of smearing across everything the teacher might say. It also trains on the student’s own mistakes, which off-policy data never shows it.',
+        '<b>On-policy distillation</b> samples from the student and has the teacher score those samples. Paired with a reverse-KL loss, as in MiniLLM, it is mode-seeking: the student commits to answers the teacher likes instead of smearing across everything the teacher might say. It also trains on the student’s own mistakes, which off-policy data never shows it.',
         '<b>Distillation with pruning</b> removes layers, heads or width from a trained model and then distils to recover quality, which is cheaper than training a small model from scratch.',
       ], widget: onPolicy },
     ],
     maths: [
       { note: 'Combined loss with hard-label weight α and temperature T. The T² keeps gradient sizes comparable as T changes:', tex: '\\mathcal{L}=\\alpha\\,\\mathrm{CE}\\big(y,\\,p_s\\big)+(1-\\alpha)\\,T^{2}\\,\\mathrm{KL}\\big(p_t^{(T)}\\,\\|\\,p_s^{(T)}\\big),\\qquad p^{(T)}=\\mathrm{softmax}(z/T)' },
       { note: 'Gradient of the soft term with respect to student logits:', tex: '\\frac{\\partial}{\\partial z_{s,i}}\\,T^2\\,\\mathrm{KL}\\big(p_t^{(T)}\\|p_s^{(T)}\\big)=T\\big(p_{s,i}^{(T)}-p_{t,i}^{(T)}\\big)' },
-      { note: 'On-policy distillation minimises the reverse direction over the student’s own samples:', tex: '\\min_{\\theta}\\ \\mathbb{E}_{y\\sim p_s}\\big[\\log p_s(y)-\\log p_t(y)\\big]=\\min_\\theta \\mathrm{KL}(p_s\\,\\|\\,p_t)' },
+      { note: 'On-policy distillation with a reverse-KL loss minimises the reverse direction over the student’s own samples:', tex: '\\min_{\\theta}\\ \\mathbb{E}_{y\\sim p_s}\\big[\\log p_s(y)-\\log p_t(y)\\big]=\\min_\\theta \\mathrm{KL}(p_s\\,\\|\\,p_t)' },
     ],
     leaves: ['A six-class toy stands in for a vocabulary of 100k+ tokens and whole sequences.', 'Distilling from a model’s outputs may be restricted by its licence or terms of use.', 'A student can inherit the teacher’s mistakes and biases along with its knowledge.'],
     quiz: [
       { q: 'Why raise the temperature during distillation?', opts: ['To speed up training', 'To make small teacher probabilities large enough to carry useful signal', 'To make the student more confident', 'To reduce memory'], a: 1, why: 'Softening spreads probability onto near-misses, exposing how the teacher relates classes.' },
       { q: 'Why multiply the KL term by T²?', opts: ['To normalise probabilities', 'Soft-target gradients scale as 1/T², so T² keeps their size comparable to the hard-label term', 'It is required for KL to be positive', 'To match the student’s size'], a: 1, why: 'The gradient of the softened KL shrinks with T; T² compensates.' },
-      { q: 'On-policy distillation tends to make the student…', opts: ['cover all teacher modes', 'commit to modes the teacher rates highly (mode-seeking)', 'ignore the teacher', 'copy the teacher’s weights'], a: 1, why: 'It minimises reverse KL, which is zero-forcing: avoid putting mass where the teacher puts little.' },
+      { q: 'On-policy distillation with reverse KL tends to make the student…', opts: ['cover all teacher modes', 'commit to modes the teacher rates highly (mode-seeking)', 'ignore the teacher', 'copy the teacher’s weights'], a: 1, why: 'It minimises reverse KL, which is zero-forcing: avoid putting mass where the teacher puts little.' },
     ],
   });
 })();

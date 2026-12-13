@@ -85,7 +85,7 @@
       { note: '<b>pass@k</b> (unbiased, n samples with c correct) and the Elo win probability:', tex: '\\mathrm{pass@}k=\\mathbb{E}\\left[1-\\frac{\\binom{n-c}{k}}{\\binom{n}{k}}\\right],\\qquad P(A\\succ B)=\\frac{1}{1+10^{(R_B-R_A)/400}}' },
       { note: '95% interval for accuracy p on n questions, and for a difference of two models:', tex: 'p\\pm1.96\\sqrt{\\frac{p(1-p)}{n}},\\qquad (p_A-p_B)\\pm1.96\\sqrt{\\frac{p_A(1-p_A)+p_B(1-p_B)}{n}}' },
     ],
-    leaves: ['Intervals here assume independent questions; benchmark items often cluster by topic, which widens real uncertainty.', 'A benchmark score is not your use case; your own eval set is.', 'The plan’s mini eval harness scoring two small models needs models running in the page; it is not included.'],
+    leaves: ['Intervals here assume independent questions; benchmark items often cluster by topic, which widens real uncertainty.', 'A benchmark score is not your use case; your own eval set is.', 'No models are scored on this page; the intervals are computed from numbers you set.'],
     quiz: [
       { q: '1,000 questions, 80% accuracy. Roughly the 95% interval?', opts: ['±0.5 points', '±2.5 points', '±8 points', '±25 points'], a: 1, why: '1.96 × √(0.8 × 0.2 / 1000) ≈ 0.0248.' },
       { q: 'n = 10 samples, c = 1 correct. pass@1?', opts: ['10%', '1%', '65%', '100%'], a: 0, why: 'pass@1 = c/n = 0.1.' },

@@ -95,7 +95,7 @@
       { note: '<b>Logit lens</b>: decode the residual stream at layer ℓ with the final norm and unembedding:', tex: 'p^{(\\ell)}=\\mathrm{softmax}\\big(W_U\\,\\mathrm{Norm}(h_\\ell)\\big)' },
       { note: '<b>Sparse autoencoder</b> on activations x, with a sparsity penalty:', tex: 'f=\\mathrm{ReLU}(W_e x+b_e),\\quad \\hat x=W_d f+b_d,\\quad \\mathcal{L}=\\|x-\\hat x\\|^2+\\lambda\\|f\\|_1' },
     ],
-    leaves: ['The defence table is a teaching model; real coverage depends on implementation and is never complete.', 'The plan’s logit-lens viewer and feature browser need a small model and precomputed features; they are not included yet.', 'Injection defences are an active research area; assume some attacks will get through and limit what an agent can do.'],
+    leaves: ['The defence table is a teaching model; real coverage depends on implementation and is never complete.', 'A logit-lens viewer and a feature browser need a real model, so they are not on this page; the further-reading links show both.', 'Injection defences are an active research area; assume some attacks will get through and limit what an agent can do.'],
     quiz: [
       { q: 'Text in a fetched web page tells the agent to email data. What kind of attack is this?', opts: ['Jailbreak by the user', 'Indirect prompt injection', 'Data poisoning of training', 'Reward hacking'], a: 1, why: 'Instructions arrive through content the agent processes, not from the user.' },
       { q: 'Which defence still helps after a model is fooled?', opts: ['A longer system prompt', 'Least privilege and human approval for risky actions', 'Higher temperature', 'Bigger context'], a: 1, why: 'Limiting capabilities bounds the damage of a successful injection.' },
