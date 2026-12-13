@@ -22,6 +22,19 @@ python3 -m http.server 8765         # then open http://localhost:8765/dev.html
 Edit the plan and regenerate the data with `python3 scripts/build_data.py`. Paper links live in
 `plan/paper-links.json` (keyed by the reference text in the plan); the script warns about any reference without a link.
 
+## Checks
+
+```bash
+python3 tests/check_cells.py                          # runs all 43 Python cells (needs node and numpy)
+bash scripts/build.sh && node tests/check_pages.js    # loads every page (needs: npm i --no-save playwright)
+```
+
+`check_cells.py` runs each "Run it yourself" cell outside the browser and fails if one raises, warns, or stops
+supporting the sentence printed beside it (for example, Module 8's reward-hacking numbers). `check_pages.js` loads all
+46 routes in headless Chromium at desktop and phone width, operates every control, and fails on console errors, broken
+formulas, `NaN`/`undefined` on screen, sideways scrolling, or a chart with no name for screen readers.
+`.github/workflows/check.yml` runs both on every push and pull request.
+
 ## Layout
 
 ```
@@ -38,6 +51,7 @@ assets/py/cells-*.js    one runnable Python cell per module (a: Modules 0–9, b
 assets/data.js          generated from the plan
 assets/m/m<id>.js       one file per interactive module, lazy-loaded on navigation
 assets/katex/           vendored KaTeX 0.16.11
+tests/                  check_cells.py, check_pages.js and a stand-in `viz` module for running cells outside the browser
 ```
 
 ## Deviations from the plan
